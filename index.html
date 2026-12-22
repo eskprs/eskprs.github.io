@@ -143,7 +143,7 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
     <h2>About</h2>
     <p class="big">I sit between the hardware and the people using it, and help teams get from a Simulink model to a rig that actually balances.</p>
     <p>At <b>Acrome Robotics</b> I test and support the platforms universities and research labs use to learn control: inverted pendulums, Ball and Beam systems, a Ball Balancing Table, Stewart platforms and delta robots. I also build demo projects on Acrome's motor drivers and write them up so other people can build them.</p>
-    <p>On my own time I make software. The latest is <a href="https://parsapayandeh.net/uploadfix/">UploadFix</a>, a Chrome extension that fixes photos for picky upload forms. I'm also going deeper into control theory and ROS 2, and into where computer vision fits in robotics.</p>
+    <p>On my own time I make software. The latest is <a href="https://parsapayandeh.net/uploadfix/">UploadFix</a>, a Chrome extension that fixes photos for picky upload forms. Next is Sidecite, a reader that shows the source behind every citation in a paper. I'm also going deeper into control theory and ROS 2, and into where computer vision fits in robotics.</p>
     <dl class="facts">
       <div><dt>Education</dt><dd>BSc Mechatronics Engineering, Yıldız Technical University</dd></div>
       <div><dt>Languages</dt><dd>Persian, Azerbaijani, Turkish, English</dd></div>
@@ -199,6 +199,14 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
 .shrink{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,26px)}
 .ph{background:#fff;padding:10px 10px 12px;border-radius:4px;box-shadow:0 14px 30px #02251a40;font-weight:700;font-size:15px;color:#02251a}
 .ph svg{width:100%;margin-bottom:8px}.ph:first-child{width:56%}.ph:last-child{width:27%;font-size:14px;line-height:1.3}
+.sc{margin-top:24px;background:#2453c4;color:#fff}
+.cite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pg{background:#fff;color:#16202a;border-radius:4px;padding:18px}.pg p{margin:0!important;font-size:16px!important;line-height:1.6;font-weight:500}
+.pg b{display:block;font-size:15px;line-height:1.4;margin-bottom:8px}.pg mark{background:#ffe08a;color:inherit;padding:1px 2px}
+.cite button{min-height:32px;min-width:38px;justify-content:center;padding:0 6px;background:#e8eefb;border-color:#b9caf3;color:#163a8f;font-weight:700}
+.cite button[aria-pressed=true]{background:#2453c4;border-color:#2453c4;color:#fff}
+.cite small{grid-column:1/-1;font-size:15px}
+@media(max-width:520px){.cite{grid-template-columns:minmax(0,1fr)}}
 .build{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .build article{background:var(--panel);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
 .build svg{width:100%;background:#12203a}
@@ -217,6 +225,15 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
       <div class="ph"><svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#8fd0f5"/><circle cx="150" cy="38" r="17" fill="#ffd45e"/><path d="M0 112 58 52l40 40 26-22 76 62v18H0Z" fill="#2c7a5b"/><path d="M58 52 98 92l-24 8-10-14-12 12-18-20Z" fill="#dff3ea"/><path d="M0 124q60-22 112 2t88-8v32H0Z" fill="#14533c"/></svg>8.8 MB HEIC</div>
       <svg width="40" viewBox="0 0 40 24" fill="none" stroke="#02251a" stroke-width="4"><path d="M2 12h33M25 2l10 10-10 10"/></svg>
       <div class="ph"><svg viewBox="0 0 150 150"><rect width="150" height="150" fill="#8fd0f5"/><circle cx="118" cy="36" r="17" fill="#ffd45e"/><path d="M0 100 34 52l40 40 26-22 50 50v30H0Z" fill="#2c7a5b"/><path d="M34 52 74 92l-24 8-10-14-12 12-12-22Z" fill="#dff3ea"/><path d="M0 124q50-22 90 2t60-8v32H0Z" fill="#14533c"/></svg>188 KB JPG</div>
+    </div>
+  </article>
+  <article class="uf sc">
+    <div><h3>Sidecite</h3>
+      <p>A paper reader for students and researchers. Click a citation and see the passage in the cited paper that backs it, right beside what you're reading. I'm building it now, and it isn't open to the public yet.</p></div>
+    <div class="cite">
+      <div class="pg"><p>We estimate the pendulum's state with a Kalman filter <button type="button" data-c="0" aria-pressed="true">[1]</button>. A larger R makes it trust the model more than the sensors <button type="button" data-c="1" aria-pressed="false">[2]</button>.</p></div>
+      <div class="pg src" aria-live="polite"><b id="sct"></b><p id="scp"></p></div>
+      <small>Try it: tap [1] or [2]. Sample text, not quotes.</small>
     </div>
   </article>
   <div class="build">
@@ -344,7 +361,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 @page{margin:15mm}
 :root{--bg:#fff;--panel:#fff;--ink:#111;--soft:#333;--dim:#555;--line:#ccc;--hot:#b8430f;--cyan:#111}
 html,body{background:#fff;font-size:10.5pt;line-height:1.45}
-.hero,.names,#tabs,.music,.contact,footer,#lab,.lanes,.lede,.uf .shrink,.build svg,.about figure,.uf .btn,.skip,.build a,#about h2{display:none!important}
+.hero,.names,#tabs,.music,.contact,footer,#lab,.lanes,.lede,.uf .shrink,.cite,.build svg,.about figure,.uf .btn,.skip,.build a,#about h2{display:none!important}
 .printonly{display:block}.printonly h1{font-size:24pt}
 .panel[hidden]{display:block!important}.pad{padding-inline:0}.panel{padding-block:10pt}
 .about{display:block}.about p{margin-top:6pt;max-width:none}.about .big{font-size:11pt}
@@ -422,6 +439,10 @@ const blog=slug=>{
   el.innerHTML=POSTS.length?'<div class="posts">'+POSTS.map(x=>`<a class="post" href="#blog" data-s="${esc(x.slug)}"><div><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p></div><span>${day(x.date)}</span></a>`).join('')+'</div>':'';
   el.querySelectorAll('[data-s]').forEach(a=>a.onclick=e=>{e.preventDefault();blog(a.dataset.s)});
 };blog();
+
+/* ---------- Sidecite demo ---------- */
+{const C=[['R. E. Kalman, 1960','The state of a linear system can be estimated <mark>from noisy measurements, updating the estimate as each new one arrives</mark>, without reprocessing past data.'],['G. Welch and G. Bishop','As the measurement noise grows, <mark>the gain shrinks, so the measurement is trusted less and the predicted state more</mark>.']];
+const bs=[...document.querySelectorAll('.cite button')],pick=i=>{$('sct').textContent='['+(i+1)+'] '+C[i][0];$('scp').innerHTML=C[i][1];bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};bs.forEach((b,i)=>b.onclick=()=>pick(i));pick(0)}
 
 /* ---------- Contact ---------- */
 $('copy').onclick=e=>{const b=e.currentTarget,n=$('email');const sel=()=>{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now copy'};
