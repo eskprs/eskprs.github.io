@@ -1,599 +1,603 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Parsa Payandeh, mechatronics engineer in Istanbul. Resume, projects and lab notes.">
+<title>Parsa Payandeh</title>
+<meta name="claude:search" content="Personal resume site of a mechatronics engineer: experience, projects, skills and published articles in tabs. The dark first screen is a playable inverted pendulum that can be knocked over and swings itself back up. A Lab tab has a five-bar robot arm to draw with and a ball-and-beam rig with PID sliders. Also a portfolio or CV website.">
+<meta name="description" content="Parsa Payandeh, mechatronics engineer in Istanbul. Application, test and support engineer at Acrome Robotics. Experience, projects, articles and playable control demos.">
+<link rel="canonical" href="https://parsapayandeh.net/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://parsapayandeh.net/">
+<meta property="og:title" content="Parsa Payandeh, mechatronics engineer">
+<meta property="og:description" content="Knock the pendulum over. It gets back up. Experience, projects, articles and playable control demos.">
+<meta property="og:image" content="https://parsapayandeh.net/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#060a12">
-<title>Parsa Payandeh</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Parsa Payandeh","url":"https://parsapayandeh.net/","image":"https://parsapayandeh.net/parsa.jpg","jobTitle":"Application, Test and Support Engineer","worksFor":{"@type":"Organization","name":"Acrome Robotics","url":"https://acrome.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Yıldız Technical University"},"address":{"@type":"PostalAddress","addressLocality":"Istanbul","addressCountry":"TR"},"knowsLanguage":["fa","az","tr","en"],"sameAs":["https://github.com/eskprs","https://www.linkedin.com/in/parsa-eskandari-payandeh-77a71a20b","https://acrome.net/author/parsa-payandeh"]}</script>
+<link rel="preload" href="unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Layout: control room. Full-width live rig as the hero, channel-selector tabs, HUD-framed panels. Committed dark look. */
-:root{
-  color-scheme:dark;
-  --bg:#060a12; --panel:#0b1220; --panel-2:#0f1a2d; --ink:#e8eef8; --muted:#7f8da6; --line:#1c2a42;
-  --hot:#ff6b2c; --cyan:#4fe3ff; --hot-glow:rgba(255,107,44,.35); --cyan-glow:rgba(79,227,255,.28);
-  --display:"Unbounded", "Arial Black", system-ui, sans-serif;
-  --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-}
-*{box-sizing:border-box}
+@font-face{font-family:"Unbounded";src:url(unbounded-latin.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Unbounded";src:url(unbounded-latin-ext.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0100-0130,U+0132-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
+@font-face{font-family:"Manrope";src:url(manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Manrope";src:url(manrope-latin-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-0130,U+0132-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
+@font-face{font-family:"JetBrains Mono";src:url(jetbrains-mono-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(jetbrains-mono-greek.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0370-0377,U+037A-037F,U+0384-03FF}
+:root{color-scheme:dark;--bg:#060a12;--panel:#0c1424;--raise:#13203a;--ink:#eaf0fa;--soft:#b9c5d9;--dim:#8a99b3;--line:#1e2d49;--hot:#ff6b2c;--cyan:#4fe3ff;
+--display:"Unbounded","Arial Black",system-ui,sans-serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+--gl:max(5vw,16px,calc(50vw - 620px),env(safe-area-inset-left,0px));--gr:max(5vw,16px,calc(50vw - 620px),env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;overflow-x:hidden;
-  background-image:radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0);background-size:28px 28px;background-attachment:fixed;}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:20;background:var(--bg)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;
-  background:repeating-linear-gradient(180deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05;text-wrap:balance}
-p{margin:0}
-.mono{font-family:var(--mono)}
-.label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.hot{color:var(--hot)} .cy{color:var(--cyan)}
-
-/* Top bar */
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
-.live{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 12px var(--hot);animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.35}}
-
-/* Hero rig */
-.rig{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel) 0%, var(--bg) 100%);overflow:hidden}
-.rig canvas{display:block;width:100%;height:clamp(420px, 62vw, 620px);cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.rig .name{position:absolute;left:clamp(16px,4vw,44px);top:clamp(20px,4vw,40px);pointer-events:none;max-width:calc(100% - 32px)}
-.rig h1{font-size:clamp(40px, 9vw, 112px);font-weight:900;letter-spacing:-.035em;line-height:.92;text-transform:uppercase}
-.rig h1 .outline{color:var(--hot);text-shadow:0 0 40px var(--hot-glow)}
-.rig .sub{margin-top:18px;font-size:clamp(15px,1.6vw,18px);color:var(--muted);max-width:36ch}
-.rig .sub b{color:var(--ink);font-weight:600}
-.hud{position:absolute;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none;line-height:1.7}
-.hud b{color:var(--cyan);font-weight:500}
-.hud.tr{right:clamp(16px,3vw,28px);top:clamp(20px,4vw,40px);text-align:right}
-.hint{position:absolute;left:clamp(16px,4vw,44px);bottom:16px;font-family:var(--mono);font-size:12px;color:var(--muted);pointer-events:none}
-.hint b{color:var(--hot);font-weight:500}
-.corner{position:absolute;width:18px;height:18px;border-color:var(--hot);border-style:solid;pointer-events:none}
-.c1{top:-1px;left:-1px;border-width:2px 0 0 2px}.c2{top:-1px;right:-1px;border-width:2px 2px 0 0}
-.c3{bottom:-1px;left:-1px;border-width:0 0 2px 2px}.c4{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
-
-/* Ticker */
-.ticker{border:1px solid var(--line);border-top:0;overflow:hidden;background:var(--panel);white-space:nowrap}
-.ticker .track{display:inline-flex;gap:48px;padding-block:14px;animation:scroll 32s linear infinite;font-family:var(--display);font-size:15px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
-.ticker span{display:inline-flex;align-items:center;gap:48px}
-.ticker span::after{content:"";width:6px;height:6px;background:var(--hot);transform:rotate(45deg)}
-.ticker em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.16em}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
-/* Tabs as channel selector */
-.tabs{position:sticky;top:env(safe-area-inset-top, 0px);z-index:15;background:rgba(6,10,18,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  margin-top:40px;border-block:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:1 0 auto;font:600 14px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;border-right:1px solid var(--line);color:var(--muted);padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:10px;position:relative;transition:color .2s, background .2s}
-.tab:last-child{border-right:0}
-.tab small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);opacity:.7}
-.tab:hover{color:var(--ink);background:var(--panel)}
-.tab[aria-selected="true"]{color:var(--ink);background:var(--panel)}
-.tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--hot);box-shadow:0 0 14px var(--hot-glow)}
-.tab[aria-selected="true"] small{color:var(--hot);opacity:1}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-
-.panel{padding-block:56px 80px}
-.panel.enter{animation:flick .45s ease-out}
-@keyframes flick{0%{opacity:.55;transform:translateY(6px);filter:blur(2px)}100%{opacity:1;transform:none;filter:none}}
-.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:36px}
-.head h2{font-size:clamp(32px, 6vw, 64px);font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
-.prose{max-width:62ch;display:grid;gap:18px;font-size:18px;color:#c9d3e3}
-.prose b{color:var(--ink)}
-
-/* HUD frame for blocks */
-.frame{position:relative;border:1px solid var(--line);background:var(--panel);padding:24px}
-.frame::before,.frame::after{content:"";position:absolute;width:12px;height:12px;border:solid var(--cyan);pointer-events:none}
-.frame::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
-.frame::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
-
-/* About */
-.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
-.about > *{min-width:0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-.stat{background:var(--panel);padding:20px;display:grid;gap:6px}
-.stat .n{font-family:var(--display);font-size:clamp(30px,4vw,42px);font-weight:900;line-height:1;color:var(--hot);text-shadow:0 0 24px var(--hot-glow)}
-.stat:nth-child(even) .n{color:var(--cyan);text-shadow:0 0 24px var(--cyan-glow)}
-.contact{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
-.email{font-family:var(--mono);font-size:15px;user-select:all;overflow-wrap:anywhere;color:var(--ink)}
-.btn{font:700 13px var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--hot);color:#140802;border:0;padding:12px 18px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:box-shadow .2s, transform .2s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 0 24px var(--hot-glow)}
-.facts{margin-top:28px;display:grid;gap:0}
-.facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding-block:12px;border-top:1px solid var(--line)}
-.facts div > *{min-width:0}
-
-.photo{position:relative;margin:0 0 20px;border:1px solid var(--line);background:var(--panel);padding:8px}
-.photo img{display:block;width:100%;max-width:100%;aspect-ratio:640/784;object-fit:cover;filter:saturate(1.05) contrast(1.03)}
-.photo figcaption{display:flex;justify-content:space-between;gap:8px;padding:10px 4px 2px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.photo figcaption b{color:var(--hot);font-weight:500}
-.photo::before,.photo::after{content:"";position:absolute;width:16px;height:16px;border:solid var(--hot);pointer-events:none}
-.photo::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
-.photo::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
-
-/* Experience */
-.job{display:grid;grid-template-columns:200px 1fr;gap:32px}
-.job > *{min-width:0}
-.job + .job{margin-top:24px}
-.when{font-family:var(--mono);font-size:13px;color:var(--cyan);font-variant-numeric:tabular-nums;padding-top:6px}
-.job h3{font-size:clamp(20px,2.6vw,26px);font-weight:700;letter-spacing:-.01em}
-.org{color:var(--muted);margin-top:6px;font-weight:500}
-.job ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:66ch;color:#c9d3e3}
-.job li{display:grid;grid-template-columns:14px 1fr;gap:10px}
-.job li::before{content:"";width:6px;height:6px;margin-top:10px;background:var(--hot);transform:rotate(45deg)}
-.platforms{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
-.tag{font-family:var(--mono);font-size:12px;padding:5px 10px;border:1px solid var(--line);color:var(--ink);background:var(--panel-2)}
-
-/* Projects */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{position:relative;border:1px solid var(--line);background:var(--panel);padding:26px;display:grid;gap:14px;align-content:start;transition:border-color .25s, box-shadow .25s, transform .25s;overflow:hidden}
-.card:hover{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot), 0 18px 50px -20px var(--hot-glow);transform:translateY(-3px)}
-.card .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.card h3{font-size:22px;font-weight:700}
-.card p{color:#b5c1d4}
-.card .stack{font-family:var(--mono);font-size:12px;color:var(--cyan)}
-.card svg{width:100%;height:56px;display:block}
-.status{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:7px}
-.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
-.s-active{color:#5cf2a0} .s-progress{color:var(--hot)}
-
-/* Skills */
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.skill{background:var(--panel);padding:24px;display:grid;gap:16px;align-content:start}
-.skill h3{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--hot);font-weight:500}
-.skill ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.skill li{display:flex;justify-content:space-between;gap:10px;font-weight:500}
-.skill li small{font-family:var(--mono);font-size:11px;color:var(--cyan);white-space:nowrap}
-
-/* Blog */
-.empty{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:center}
-.empty > *{min-width:0}
-.empty canvas{width:100%;height:160px;display:block}
-.empty h3{font-size:clamp(22px,3vw,30px);font-weight:700}
-.empty p{color:var(--muted);margin-top:12px}
-.post{display:grid;grid-template-columns:140px 1fr;gap:24px;padding-block:26px;border-top:1px solid var(--line);cursor:pointer}
-.post > *{min-width:0}
-.post:hover h3{color:var(--hot)}
-.post h3{font-size:24px;font-weight:700;transition:color .2s}
-.post p{color:var(--muted);margin-top:8px}
-.article{max-width:66ch;display:grid;gap:18px;font-size:18px;color:#c9d3e3}
-.back{font:500 13px var(--mono);background:none;border:0;color:var(--cyan);padding:0;cursor:pointer;justify-self:start}
-
-footer a{color:var(--cyan)}
-/* Music */
-.music{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.08em;color:var(--ink);background:rgba(6,10,18,.88);border:1px solid var(--line);padding:9px 14px;cursor:pointer;backdrop-filter:blur(8px)}
-.music:hover{border-color:var(--hot)}
-.music .eq2{display:flex;align-items:flex-end;gap:2px;height:14px}
-.music .eq2 i{display:block;width:3px;height:3px;background:var(--hot)}
-.music.on .eq2 i{animation:bar .9s ease-in-out infinite}
-.music.on .eq2 i:nth-child(2){animation-delay:.2s;background:var(--cyan)}
-.music.on .eq2 i:nth-child(3){animation-delay:.4s}
-.music.on .eq2 i:nth-child(4){animation-delay:.6s;background:var(--cyan)}
-@keyframes bar{0%,100%{height:3px}50%{height:14px}}
-@media (prefers-reduced-motion: reduce){.music.on .eq2 i{animation:none;height:8px}}
-
-
-footer{border-top:1px solid var(--line);padding-block:28px 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-
-@media (max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){
-  .about,.empty{grid-template-columns:1fr}
-  .grid{grid-template-columns:1fr}
-  .job,.post{grid-template-columns:1fr;gap:8px}
-  .rig canvas{height:600px}
-  .hud.tr{position:static;text-align:left;padding:12px 16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px}
-  .hud.tr br{display:none}
-  .hint{position:static;padding:12px 16px 0;line-height:1.6}
-  .tab{padding:16px 16px}
-}
-@media (max-width:460px){.skills{grid-template-columns:1fr}.facts div{grid-template-columns:1fr;gap:2px}}
-@media (prefers-reduced-motion: reduce){
-  .ticker .track,.live i,.panel.enter{animation:none}
-  .card,.btn{transition:none}
-}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,60px);font-weight:900}
+h3{font-size:clamp(19px,2vw,24px);font-weight:700}
+p,ul,figure,dl,dd{margin:0;padding:0}ul{list-style:none}
+a{color:var(--cyan);text-underline-offset:.2em}
+img,canvas,svg{display:block;max-width:100%}
+.in{max-width:1240px;margin-inline:auto}
+.pad{padding-left:var(--gl);padding-right:var(--gr)}
+button,.btn{font:600 15px/1 var(--body);min-height:44px;padding:0 18px;border:1px solid #34486e;background:#0c1424d9;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none;border-radius:4px;transition:background .15s,border-color .15s}
+button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
+.go{background:var(--hot);border-color:var(--hot);color:#160800}.go:hover{background:#ff8450;border-color:#ff8450}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:50}.skip:focus{left:16px}
+.printonly{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="btn skip" href="#tabs">Skip to content</a>
 
-<button id="music" class="music" type="button" aria-pressed="false" aria-label="Toggle music"><span class="eq2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="musicLbl">♪ Play music</span></button>
+<style>
+.hero{position:relative;overflow:hidden;height:clamp(620px,100svh,1000px);background:radial-gradient(90% 70% at 76% 62%,#152643 0,#0a1222 48%,var(--bg) 100%)}
+#sim{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.top{position:relative;display:flex;justify-content:space-between;gap:16px;padding-top:max(20px,env(safe-area-inset-top,0px));font-size:15px;color:var(--soft);pointer-events:none}
+.top b{color:var(--ink)}.top span{font-variant-numeric:tabular-nums}
+.who{position:relative;pointer-events:none;padding-top:clamp(36px,8vh,84px)}
+.who h1{font-size:clamp(44px,7.3vw,112px);font-weight:900;line-height:.95;letter-spacing:-.045em;text-transform:uppercase}
+.who h1 span{color:var(--hot)}
+.who p{margin-top:22px;max-width:31ch;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:var(--soft)}
+.who p b{color:var(--ink)}
+.dash{position:absolute;left:0;right:0;bottom:22px;pointer-events:none}
+.dash .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dash button{pointer-events:auto}
+.read{margin-left:14px;font:14px/1.5 var(--mono);color:var(--soft);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:2px 18px}
+.read b{font-weight:500;color:var(--cyan);display:inline-block;min-width:7ch;text-align:right}
+#mode{color:var(--hot);min-width:14ch}
+.tip{position:absolute;right:var(--gr);top:64px;color:var(--dim);font-size:15px;pointer-events:none}
+@media(max-width:760px){
+.hero{height:auto;display:flex;flex-direction:column}
+#sim{position:relative;height:400px;inset:auto}
+.who{padding-top:30px}.who h1{font-size:clamp(34px,13.2vw,100px)}.who p{margin-top:16px;max-width:36ch}
+.tip{position:static;padding-top:14px;order:2}#sim{order:3}.dash{position:static;order:4;padding-bottom:22px}
+.dash .in{display:grid;grid-template-columns:1fr 1fr}.dash button{justify-content:center}
+.read{grid-column:1/-1;margin:6px 0 0;font-size:13px;gap:2px 14px;justify-content:space-between}.read b{min-width:6ch}#mode{min-width:0}}
+</style>
+<header class="hero" id="top">
+  <canvas id="sim" role="img" aria-label="Playable inverted pendulum on a cart. Drag the ball, or use the buttons below."></canvas>
+  <div class="top pad"><b>Mechatronics engineer</b><span id="clock">Istanbul</span></div>
+  <div class="who pad"><div class="in">
+    <h1>Parsa<br><span>Payandeh</span></h1>
+    <p><b>Application, test and support engineer</b> at Acrome Robotics. I work with machines that want to fall over.</p>
+  </div></div>
+  <p class="tip pad">Drag the ball. Tap the rail to move the cart.</p>
+  <div class="dash pad"><div class="in">
+    <button class="go" id="cut" type="button">Cut the controller</button>
+    <button id="kick" type="button">Kick it</button>
+    <div class="read" aria-hidden="true"><span id="mode">Balancing</span><span>θ <b id="th">0.0°</b></span><span>x <b id="xx">0.00 m</b></span></div>
+  </div></div>
+</header>
+
+<style>
+.names{background:var(--hot);color:#160800;padding-block:22px}
+.names .in{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:baseline;justify-content:space-between}
+.names p{flex:1 0 100%;font-weight:600;font-size:15px}
+.names li{font:700 clamp(15px,1.65vw,21px)/1.4 var(--display);letter-spacing:-.02em}
+.names ul{display:contents}
+@media(max-width:1000px){.names .in{justify-content:flex-start}}
+#tabs{position:sticky;top:0;z-index:15;background:#060a12f2;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);scroll-margin-top:0}
+#tabs .in{display:flex;overflow-x:auto;scrollbar-width:none}#tabs .in::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;justify-content:center;border:0;border-radius:0;background:none;color:var(--dim);padding:0 18px;min-height:60px;font-size:16px;border-bottom:3px solid transparent}
+.tab:hover{background:var(--panel);color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--hot)}
+.tab:focus-visible{outline-offset:-4px}
+@media(max-width:760px){.tab{padding:0 13px;min-height:54px}#tabs{padding-right:0}#tabs .in{-webkit-mask:linear-gradient(90deg,#000 86%,#0003);mask:linear-gradient(90deg,#000 86%,#0003);padding-right:44px}}
+.panel{padding-block:clamp(48px,7vw,96px)}
+.panel:focus{outline:0}
+.lede{margin-top:20px;max-width:58ch;color:var(--soft);font-size:clamp(17px,1.5vw,20px)}
+.enter{animation:up .35s ease-out}@keyframes up{from{opacity:.3;transform:translateY(10px)}}
+</style>
+<section class="names pad" aria-label="Organizations supported"><div class="in">
+  <p>Teams I've trained and supported at Acrome</p>
+  <ul><li>NASA</li><li>Boston Dynamics</li><li>Intel</li><li>Bosch</li><li>Jaguar</li><li>Fotokite</li><li>Sandia National Labs</li></ul>
+</div></section>
+
+<nav id="tabs" class="pad" aria-label="Sections"><div class="in" role="tablist">
+  <button class="tab" role="tab" id="t-about" aria-controls="about">About</button>
+  <button class="tab" role="tab" id="t-work" aria-controls="work">Experience</button>
+  <button class="tab" role="tab" id="t-projects" aria-controls="projects">Projects</button>
+  <button class="tab" role="tab" id="t-lab" aria-controls="lab">Lab</button>
+  <button class="tab" role="tab" id="t-skills" aria-controls="skills">Skills</button>
+  <button class="tab" role="tab" id="t-blog" aria-controls="blog">Blog</button>
+</div></nav>
+
+<div class="printonly"><h1>Parsa Payandeh</h1><p>Mechatronics engineer, Istanbul. parsaapayandeh@gmail.com, parsapayandeh.net, linkedin.com/in/parsa-eskandari-payandeh-77a71a20b</p></div>
+<main>
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(32px,6vw,88px);align-items:center}
+.about p{color:var(--soft);max-width:58ch;margin-top:20px}.about p b{color:var(--ink)}
+.about .big{font-size:clamp(20px,2vw,26px);line-height:1.45;color:var(--ink)}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.facts{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:24px}
+.facts dt{color:var(--dim);font-size:15px}.facts dd{font-weight:600;line-height:1.45;margin-top:4px}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.about figure{max-width:460px}}
+@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+<section class="panel pad" id="about" role="tabpanel" aria-labelledby="t-about"><div class="in about">
+  <div>
+    <h2>About</h2>
+    <p class="big">I sit between the hardware and the people using it, and help teams get from a Simulink model to a rig that actually balances.</p>
+    <p>At <b>Acrome Robotics</b> I test and support the platforms universities and research labs use to learn control: inverted pendulums, Ball and Beam systems, a Ball Balancing Table, Stewart platforms and delta robots. I also build demo projects on Acrome's motor drivers and write them up so other people can build them.</p>
+    <p>On my own time I make software. The latest is <a href="https://parsapayandeh.net/uploadfix/">UploadFix</a>, a Chrome extension that fixes photos for picky upload forms. I'm also going deeper into control theory and ROS 2, and into where computer vision fits in robotics.</p>
+    <dl class="facts">
+      <div><dt>Education</dt><dd>BSc Mechatronics Engineering, Yıldız Technical University</dd></div>
+      <div><dt>Languages</dt><dd>Persian, Azerbaijani, Turkish, English</dd></div>
+      <div><dt>Off duty</dt><dd>Karate instructor, 3rd Dan. Amateur league volleyball</dd></div>
+    </dl>
+  </div>
+  <figure><img src="parsa.jpg?v=3" width="873" height="1092" alt="Parsa Payandeh outdoors in sunglasses, smiling, with forested hills and the sea behind him"></figure>
+</div></section>
+
+<style>
+.lanes{margin-top:40px;position:relative}
+.lane{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:20px;align-items:center;min-height:44px;font-weight:600;font-size:16px}
+.lane div{position:relative;height:22px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100%/9) 100%}
+.lane i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--cyan)}
+.lane.a i{background:var(--hot)}
+.yrs{font:14px var(--mono);color:var(--dim);font-weight:400;min-height:30px}.yrs div{height:auto;background:none;display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.job{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:20px;padding-block:36px;border-top:1px solid var(--line)}
+.job time{color:var(--dim)}.job .org{color:var(--soft);font-weight:600;margin-top:6px}
+.job ul{margin-top:16px;display:grid;gap:10px;max-width:68ch;color:var(--soft)}
+.job li{padding-left:20px;position:relative}.job li::before{content:"";position:absolute;left:0;top:.66em;width:8px;height:3px;background:var(--hot)}
+.jobs{margin-top:48px}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:28px}.lane{grid-template-columns:minmax(0,1fr);gap:2px;font-size:15px;margin-top:8px}.yrs span:nth-child(even){visibility:hidden}.yrs div{font-size:13px}}
+</style>
+<section class="panel pad" id="work" role="tabpanel" aria-labelledby="t-work"><div class="in">
+  <h2>Experience</h2>
+  <p class="lede">Three roles at Acrome since July 2023, from sales engineering to the test bench. I still hold two of them.</p>
+  <div class="lanes" id="lanes" aria-hidden="true"></div>
+  <div class="jobs">
+    <article class="job"><time>January 2024 to now</time><div><h3>Test and support engineer</h3><p class="org">Acrome Robotics, Istanbul</p><ul>
+      <li>Help develop, test and deploy inverted pendulums, Stewart platforms, delta robots, Ball Balancing Tables and Ball and Beam systems.</li>
+      <li>Run product training and technical support for teams at NASA, Boston Dynamics, Jaguar, Intel, Fotokite, Bosch and Sandia National Laboratories.</li>
+      <li>Help universities, including the University of Arizona and California State University Fullerton, adapt platforms to their needs.</li>
+      <li>Work through MATLAB/Simulink models with customers, from signal flow and sensor-to-angle conversion to calibration on the real rig.</li></ul></div></article>
+    <article class="job"><time>November 2023 to now</time><div><h3>Application engineer</h3><p class="org">Acrome Robotics, Istanbul</p><ul>
+      <li>Built the first applications made with Acrome's SMD toolkit of smart motor drivers. They became examples for later projects.</li>
+      <li>Published seven technical articles on Acrome's blog, from motor synchronization to twin rotor control.</li>
+      <li>Building an in-house ERP web application for the company.</li></ul></div></article>
+    <article class="job"><time>July to November 2023</time><div><h3>Sales engineer</h3><p class="org">Acrome Robotics, Istanbul</p><ul>
+      <li>Analyzed competitors, pricing and new product development, and matched solutions to client needs.</li></ul></div></article>
+    <article class="job"><time>October to November 2021</time><div><h3>Intern</h3><p class="org">Bia Technology Medical Devices, Istanbul</p><ul>
+      <li>Researched industry and competitor trends, and kept workplace supplies stocked.</li></ul></div></article>
+    <article class="job"><time>August to October 2021</time><div><h3>Intern</h3><p class="org">Navarc Design and Engineering, Istanbul</p><ul>
+      <li>Designed the user interface for an electric boat and built its working features.</li></ul></div></article>
+    <article class="job"><time>2018 to 2025</time><div><h3>BSc Mechatronics Engineering</h3><p class="org">Yıldız Technical University, Istanbul</p></div></article>
+  </div>
+</div></section>
+
+<style>
+.uf{margin-top:40px;background:#10b981;color:#02251a;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;padding:clamp(24px,4vw,56px);border-radius:4px;align-items:center}
+.uf h3{font-size:clamp(30px,4.4vw,52px);font-weight:900}.uf p{margin-top:16px;font-size:18px;max-width:46ch;font-weight:500}
+.uf .btn{margin-top:24px;background:#02251a;border-color:#02251a;color:#fff}
+.uf .btn:hover{background:#064734}
+.shrink{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,26px)}
+.ph{background:#fff;padding:10px 10px 12px;border-radius:4px;box-shadow:0 14px 30px #02251a40;font-weight:700;font-size:15px;color:#02251a}
+.ph svg{width:100%;margin-bottom:8px}.ph:first-child{width:56%}.ph:last-child{width:27%;font-size:14px;line-height:1.3}
+.build{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.build article{background:var(--panel);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.build svg{width:100%;background:#12203a}
+.build .tx{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}.build p{color:var(--soft);font-size:16px;flex:1}
+.more{margin-top:48px}.more li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,220px);gap:8px 28px;padding-block:22px;border-top:1px solid var(--line);align-items:baseline}
+.more p{color:var(--soft)}.more span{color:var(--dim);font-size:15px}
+@media(max-width:900px){.build,.uf{grid-template-columns:minmax(0,1fr)}.more li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="panel pad" id="projects" role="tabpanel" aria-labelledby="t-projects"><div class="in">
+  <h2>Projects</h2>
+  <article class="uf">
+    <div><h3>UploadFix</h3>
+      <p>"File too large." "JPG only." "Must be 600 × 600." This Chrome extension reads what an upload form wants and fixes your photo the moment you choose it. Everything runs on your own computer.</p>
+      <a class="btn" href="https://parsapayandeh.net/uploadfix/">Visit UploadFix</a></div>
+    <div class="shrink" role="img" aria-label="An 8.8 MB photo becomes a 188 KB JPG">
+      <div class="ph"><svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#8fd0f5"/><circle cx="150" cy="38" r="17" fill="#ffd45e"/><path d="M0 112 58 52l40 40 26-22 76 62v18H0Z" fill="#2c7a5b"/><path d="M58 52 98 92l-24 8-10-14-12 12-18-20Z" fill="#dff3ea"/><path d="M0 124q60-22 112 2t88-8v32H0Z" fill="#14533c"/></svg>8.8 MB HEIC</div>
+      <svg width="40" viewBox="0 0 40 24" fill="none" stroke="#02251a" stroke-width="4"><path d="M2 12h33M25 2l10 10-10 10"/></svg>
+      <div class="ph"><svg viewBox="0 0 150 150"><rect width="150" height="150" fill="#8fd0f5"/><circle cx="118" cy="36" r="17" fill="#ffd45e"/><path d="M0 100 34 52l40 40 26-22 50 50v30H0Z" fill="#2c7a5b"/><path d="M34 52 74 92l-24 8-10-14-12 12-12-22Z" fill="#dff3ea"/><path d="M0 124q50-22 90 2t60-8v32H0Z" fill="#14533c"/></svg>188 KB JPG</div>
+    </div>
+  </article>
+  <div class="build">
+    <article>
+      <svg viewBox="0 0 360 220" aria-hidden="true"><path d="M0 184h360v36H0Z" fill="#0a1324"/><circle cx="180" cy="66" r="34" fill="none" stroke="#ff6b2c" stroke-width="3" stroke-dasharray="150 64"/><g stroke-linecap="round" fill="none"><path d="M140 176 84 116" stroke="#4fe3ff" stroke-width="15"/><path d="M220 176 276 116" stroke="#4fe3ff" stroke-width="15"/><path d="M84 116 204 42M276 116 204 42" stroke="#eaf0fa" stroke-width="10"/></g><g fill="#0a1324" stroke="#eaf0fa" stroke-width="4"><circle cx="140" cy="176" r="15"/><circle cx="220" cy="176" r="15"/><circle cx="84" cy="116" r="9"/><circle cx="276" cy="116" r="9"/></g><circle cx="204" cy="42" r="10" fill="#ff6b2c"/></svg>
+      <div class="tx"><h3>Five-bar robot arm</h3><p>A parallel arm with two motors at the base and none on the arm itself. Python solves the inverse kinematics and drives two smart motor drivers around a circle.</p><a href="https://acrome.net/post/building-a-five-bar-parallel-robotic-arm">Read the build</a></div></article>
+    <article>
+      <svg viewBox="0 0 360 220" aria-hidden="true"><path d="M0 178h360v42H0Z" fill="#0a1324"/><g fill="none" stroke="#4fe3ff" stroke-width="2"><path d="M180 58 20 20M180 58 8 62M180 58 340 20M180 58 352 62" opacity=".55"/><path d="M20 8v66M340 8v66" stroke-width="5" stroke="#ff6b2c"/></g><path d="M156 50h48v24h-48Z" fill="#eaf0fa"/><path d="M156 50h48v7h-48Z" fill="#ff6b2c"/><path d="M96 74h168v12H96Z" fill="#b9c5d9"/><path d="M108 86h8v26h-8ZM244 86h8v26h-8Z" fill="#8a99b3"/><path d="M86 112h188v14H86Z" fill="#eaf0fa"/><path d="M98 126h164v26H98Z" fill="#2a4270"/><path d="M130 94h64v18h-64Z" fill="#2fae72"/><g fill="#060a12" stroke="#eaf0fa" stroke-width="5"><circle cx="122" cy="156" r="23"/><circle cx="238" cy="156" r="23"/></g><circle cx="122" cy="156" r="6" fill="#ff6b2c"/><circle cx="238" cy="156" r="6" fill="#ff6b2c"/></svg>
+      <div class="tx"><h3>Autonomous mobile robot</h3><p>A walkthrough of Acrome's compact robot: Raspberry Pi 4, 360° lidar, the full parts list, example Python, and where to go next with SLAM and ROS.</p><a href="https://acrome.net/post/acromes-introduction-to-autonomous-mobile-robot-aamr">Read the introduction</a></div></article>
+    <article>
+      <svg viewBox="0 0 360 220" aria-hidden="true"><path d="M0 184h360v36H0Z" fill="#0a1324"/><g><path d="M34 88h84v60H34Z" fill="#2a4270"/><path d="M34 88h84v14H34Z" fill="#3c5a94"/><path d="M118 112h40v12h-40Z" fill="#b9c5d9"/><path d="M158 82h16v72h-16Z" fill="#ff6b2c"/><path d="M242 88h84v60h-84Z" fill="#2a4270"/><path d="M242 88h84v14h-84Z" fill="#3c5a94"/><path d="M202 112h40v12h-40Z" fill="#b9c5d9"/><path d="M186 82h16v72h-16Z" fill="#ff6b2c"/><path d="M50 148h52v36H50ZM258 148h52v36h-52Z" fill="#1b2c4c"/></g><path d="M176 22h8v36h-8Z" fill="#eaf0fa"/><path d="M130 14h100v14H130Z" fill="#8a99b3"/><path d="M20 206q20-16 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#4fe3ff" stroke-width="3"/><path d="M150 60h60M160 53l-12 7 12 7M200 53l12 7-12 7" fill="none" stroke="#4fe3ff" stroke-width="4"/></svg>
+      <div class="tx"><h3>Synchronized motors</h3><p>A linear motor acts like a car's clutch, engaging two DC motors so they spin as one. Everything runs from a single controller on one daisy chain.</p><a href="https://acrome.net/post/synchronizing-linear-motors-and-dc-motors">Read how it works</a></div></article>
+  </div>
+  <ul class="more">
+    <li><h3>Linear inverted pendulum</h3><p>Tracing signal flow on Acrome's cart-pendulum, converting analog readings to angle, and building a repeatable calibration routine.</p><span>MATLAB, Simulink</span></li>
+    <li><h3>Acrome ERP</h3><p>A web app that brings the company's internal workflows into one place.</p><span>Web, in progress</span></li>
+    <li><h3>Simulink to Raspberry Pi Pico</h3><p>Generating embedded code from Simulink models and running it on a microcontroller.</p><span>Simulink, C, in progress</span></li>
+    <li><h3>2D thrust game</h3><p>A small Unity game built around thrust physics, particles and collisions.</p><span>Unity, C#, in progress</span></li>
+  </ul>
+</div></section>
+
+<style>
+.rig{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:var(--panel);border-radius:4px;overflow:hidden}
+.rig canvas{width:100%;height:520px;background:#0a1222;touch-action:none;cursor:crosshair}
+#bb{touch-action:pan-y}
+.ctl{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:16px}
+.ctl p{color:var(--soft);font-size:16px}
+.ctl label{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-weight:600;font-size:16px}
+.ctl output{text-align:right;font:500 15px/1.7 var(--mono);color:var(--cyan)}
+.ctl input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--hot);font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row button{padding:0 14px}
+.row button[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#04141a}
+.score{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:12px;border-top:1px solid var(--line)}
+.score b{display:block;font:700 clamp(22px,2.4vw,30px)/1.2 var(--display);letter-spacing:-.03em}.score span{color:var(--dim);font-size:15px}
+@media(max-width:900px){.rig{grid-template-columns:minmax(0,1fr)}.rig canvas{height:min(96vw,440px)}}
+</style>
+<section class="panel pad" id="lab" role="tabpanel" aria-labelledby="t-lab"><div class="in">
+  <h2>Lab</h2>
+  <p class="lede">Two machines I know from the bench, running in your browser. The gains are yours to ruin.</p>
+  <article class="rig">
+    <canvas id="arm" role="img" aria-label="Simulated five-bar robot arm drawing on a plane"></canvas>
+    <div class="ctl"><h3>Draw with a five-bar arm</h3>
+      <p>Drag on the canvas and the arm follows your finger. Two motors at the base do all the work. Lower the damping and watch the line start to shake.</p>
+      <div class="row" id="shapes"><button type="button" data-s="pp">PP</button><button type="button" data-s="circle">Circle</button><button type="button" data-s="star">Star</button><button type="button" id="wipe">Clear</button></div>
+      <label for="akp">Stiffness, Kp <output id="akpo" for="akp"></output><input id="akp" type="range" min="60" max="1400" step="20" value="1100"></label>
+      <label for="akd">Damping, Kd <output id="akdo" for="akd"></output><input id="akd" type="range" min="2" max="90" step="1" value="60"></label>
+      <div class="score"><div><b id="aerr">0.0 mm</b><span>Tracking error, for 100 mm links</span></div><div><b id="amot">0°, 0°</b><span>Motor angles</span></div></div>
+    </div>
+  </article>
+  <article class="rig">
+    <canvas id="bb" role="img" aria-label="Simulated ball and beam with a chart of ball position against its target"></canvas>
+    <div class="ctl"><h3>Tune the Ball and Beam</h3>
+      <p>Tap the beam to send the ball somewhere. The controller can only tilt the beam, so good damping matters more than brute force.</p>
+      <div class="row" id="tunes"><button type="button" data-t="1.5,0,0.9">Tuned</button><button type="button" data-t="0.5,0,0.8">Too cautious</button><button type="button" data-t="1.6,0,0.25">No damping</button></div>
+      <label for="kp">Proportional, Kp <output id="kpo" for="kp"></output><input id="kp" type="range" min="0" max="3" step="0.05" value="1.5"></label>
+      <label for="ki">Integral, Ki <output id="kio" for="ki"></output><input id="ki" type="range" min="0" max="1.5" step="0.05" value="0"></label>
+      <label for="kd">Derivative, Kd <output id="kdo" for="kd"></output><input id="kd" type="range" min="0" max="2" step="0.05" value="0.9"></label>
+      <div class="score"><div><b id="bos">0%</b><span>Overshoot</span></div><div><b id="bts">0.0 s</b><span>Settling time</span></div></div>
+    </div>
+  </article>
+</div></section>
+
+<style>
+.sk{margin-top:40px}.sk section{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 28px;padding-block:32px;border-top:1px solid var(--line)}
+.sk ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}
+.sk li b{display:block;font-size:19px}.sk li{color:var(--soft);font-size:16px;line-height:1.5}
+@media(max-width:760px){.sk section,.sk ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="panel pad" id="skills" role="tabpanel" aria-labelledby="t-skills"><div class="in">
+  <h2>Skills</h2>
+  <p class="lede">What I use, and what I've used it for.</p>
+  <div class="sk">
+    <section><h3>Control and modelling</h3><ul>
+      <li><b>MATLAB / Simulink</b>Pendulum models, calibration, embedded code generation</li>
+      <li><b>PID and state feedback</b>Tuning motors and balancing rigs. Going deeper</li>
+      <li><b>LabVIEW</b>Instrument control and data acquisition</li>
+      <li><b>Test and calibration</b>Inverted pendulums, Stewart platforms, delta robots</li></ul></section>
+    <section><h3>Embedded and robotics</h3><ul>
+      <li><b>Arduino</b>Motor control and sensors</li>
+      <li><b>Raspberry Pi and Pico</b>Mobile robot computer, Simulink code target</li>
+      <li><b>ROS 2 Jazzy</b>Going deeper, after earlier work with ROS and TurtleBot</li>
+      <li><b>Smart motor drivers</b>First applications on Acrome's SMD toolkit</li></ul></section>
+    <section><h3>Software</h3><ul>
+      <li><b>Python</b>Robot kinematics and motor control</li>
+      <li><b>C and C++</b>Microcontroller code</li>
+      <li><b>Web and JavaScript</b>ERP app, UploadFix, and this site</li>
+      <li><b>Unity and C#</b>2D thrust game</li>
+      <li><b>React Native</b>Learning</li></ul></section>
+    <section><h3>Languages</h3><ul>
+      <li><b>Persian</b>Native</li><li><b>Azerbaijani</b>Native</li><li><b>Turkish</b>C1</li><li><b>English</b>C1, TOEFL 110</li></ul></section>
+  </div>
+</div></section>
+
+<style>
+.posts{margin-top:40px}
+.post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:8px 28px;padding-block:26px;border-top:1px solid var(--line);color:inherit;text-decoration:none;width:100%}
+.post h3{transition:color .15s}.post:hover h3{color:var(--hot)}
+.post p{color:var(--soft);margin-top:8px;max-width:64ch}.post span{color:var(--dim);font-size:15px;text-align:right}
+.article{max-width:66ch;display:grid;gap:18px;margin-top:32px;color:var(--soft)}.article h3{font-size:clamp(28px,4vw,42px);color:var(--ink)}
+@media(max-width:760px){.post{grid-template-columns:minmax(0,1fr)}.post span{text-align:left}}
+</style>
+<section class="panel pad" id="blog" role="tabpanel" aria-labelledby="t-blog"><div class="in">
+  <h2>Blog</h2>
+  <p class="lede" id="bl">Seven articles I've written for <a href="https://acrome.net/author/parsa-payandeh">Acrome's engineering blog</a>.</p>
+  <div id="own"></div>
+  <div class="posts" id="posts"></div>
+</div></section>
+</main>
+
+<style>
+.contact{background:var(--hot);color:#160800;padding-block:clamp(48px,7vw,96px)}
+.contact h2{font-size:clamp(36px,6.6vw,84px)}
+.contact .mail{display:inline-block;margin-top:20px;font:600 clamp(18px,2.6vw,32px)/1.3 var(--body);color:inherit;overflow-wrap:anywhere}
+.contact .row{margin-top:28px;gap:10px}
+.contact .btn,.contact button{background:#160800;border-color:#160800;color:#fff}.contact .btn:hover,.contact button:hover{background:#3b1705;border-color:#3b1705}
+.contact :focus-visible{outline-color:#160800}
+footer{padding-block:26px calc(84px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.music em{display:none;font-style:normal}@media(max-width:760px){#musicLbl{display:none}.music em{display:inline}.music{padding:0 13px}}
+.music{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));background:#060a12e6}
+.eq2{display:flex;align-items:flex-end;gap:2px;height:14px}.eq2 i{display:block;width:3px;height:4px;background:var(--hot)}
+.music.on .eq2 i{animation:bar .9s ease-in-out infinite}.music.on .eq2 i:nth-child(2){animation-delay:.2s}.music.on .eq2 i:nth-child(3){animation-delay:.4s}.music.on .eq2 i:nth-child(4){animation-delay:.6s}
+@keyframes bar{50%{height:14px}}
+@media print{
+@page{margin:15mm}
+:root{--bg:#fff;--panel:#fff;--ink:#111;--soft:#333;--dim:#555;--line:#ccc;--hot:#b8430f;--cyan:#111}
+html,body{background:#fff;font-size:10.5pt;line-height:1.45}
+.hero,.names,#tabs,.music,.contact,footer,#lab,.lanes,.lede,.uf .shrink,.build svg,.about figure,.uf .btn,.skip,.build a,#about h2{display:none!important}
+.printonly{display:block}.printonly h1{font-size:24pt}
+.panel[hidden]{display:block!important}.pad{padding-inline:0}.panel{padding-block:10pt}
+.about{display:block}.about p{margin-top:6pt;max-width:none}.about .big{font-size:11pt}
+h2{font-size:15pt;break-after:avoid}h3{font-size:11pt}
+.jobs,.sk,.posts,.more,.uf,.build,.facts{margin-top:6pt}
+.job,.post,.more li,.sk section{padding-block:7pt;break-inside:avoid}.job ul{margin-top:4pt;gap:3pt}
+.uf{background:none;color:#111;padding:7pt 0;display:block}.uf h3{font-size:11pt;font-weight:700}.uf p{font-size:10.5pt;margin-top:4pt;max-width:none}
+.build{display:block}.build .tx{padding:7pt 0;gap:4pt;break-inside:avoid}.build p,.sk li{font-size:10.5pt}.sk li b{font-size:10.5pt}.sk ul{gap:6pt 20pt}
+}
+</style>
+<section class="contact pad" id="contact"><div class="in">
+  <h2>Get in touch</h2>
+  <a class="mail" id="email" href="mailto:parsaapayandeh@gmail.com">parsaapayandeh@gmail.com</a>
+  <div class="row">
+    <button id="copy" type="button">Copy email</button>
+    <a class="btn" href="https://www.linkedin.com/in/parsa-eskandari-payandeh-77a71a20b">LinkedIn</a>
+    <a class="btn" href="https://github.com/eskprs">GitHub</a>
+    <button id="pdf" type="button">Print or save as PDF</button>
+  </div>
+</div></section>
+<footer class="pad"><div class="in"><span>Made by Parsa Payandeh, Istanbul, 2026</span><span>Music: <a href="https://music.apple.com/tr/album/toms-little-swing-cafe/6786070046?i=6786070047">Tom's Little Swing Café by Lumivex</a>, Apple Music preview</span></div></footer>
+
+<button id="music" class="music" type="button" aria-pressed="false" aria-label="Music on or off"><span class="eq2" aria-hidden="true"><i></i><i></i><i></i><i></i></span><em aria-hidden="true">♪</em><span id="musicLbl">Play music</span></button>
 <audio id="song" loop preload="auto" src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b8/4d/4b/b84d4bc5-47bf-55bb-d631-631c9d74d7bb/mzaf_17280492711359298608.plus.aac.p.m4a"></audio>
-
-<div class="wrap">
-  <div class="bar">
-    <span>P/P · Control Lab</span>
-    <span class="live"><i></i>Rig online · Istanbul</span>
-  </div>
-
-  <section class="rig" aria-label="Interactive inverted pendulum. Drag the ball, poke it, or tap the rail to move the cart.">
-    <canvas id="sim"></canvas>
-    <div class="name">
-      <p class="label" style="margin-bottom:14px"><span class="hot">●</span> Mechatronics Engineer</p>
-      <h1>Parsa<br><span class="outline">Payandeh</span></h1>
-      <p class="sub"><b>Application Engineer</b> at Acrome Robotics. I make control systems stand up and stay up.</p>
-    </div>
-    <div class="hud tr">
-      θ <b id="th">+0.00°</b><br>
-      ω <b id="om">+0.00 rad/s</b><br>
-      x <b id="xx">+0.00 m</b><br>
-      <span style="opacity:.7">poles −2 −2 −3 −3</span><br>
-      <span id="score" class="hot">0 caught · 0 dropped</span>
-    </div>
-    <p class="hint"><b>Drag the ball</b> to tilt it · <b>tap</b> anywhere to poke it · <b>tap the rail</b> to move the cart</p>
-    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-  </section>
-
-  <div class="ticker" aria-label="Clients supported">
-    <div class="track" id="track"></div>
-  </div>
-
-  <nav class="tabs" role="tablist" aria-label="Sections">
-    <button class="tab" role="tab" id="t-about" aria-controls="about"><small>CH1</small>About</button>
-    <button class="tab" role="tab" id="t-work" aria-controls="work"><small>CH2</small>Experience</button>
-    <button class="tab" role="tab" id="t-projects" aria-controls="projects"><small>CH3</small>Projects</button>
-    <button class="tab" role="tab" id="t-skills" aria-controls="skills"><small>CH4</small>Skills</button>
-    <button class="tab" role="tab" id="t-blog" aria-controls="blog"><small>CH5</small>Blog</button>
-  </nav>
-
-  <main>
-    <section class="panel" id="about" role="tabpanel" aria-labelledby="t-about">
-      <div class="head"><h2>About</h2><span class="label">Istanbul · TR / FA / AZ / EN</span></div>
-      <div class="about">
-        <div>
-          <div class="prose">
-            <p>I'm a mechatronics engineer who spends his days with machines that want to fall over. At <b>Acrome Robotics</b> I test and support the rigs universities and research labs use to learn control: inverted pendulums, Ball &amp; Beam systems, a Ball Balancing Table, Stewart platforms and delta robots.</p>
-            <p>I sit between the hardware and the people using it, taking teams from a Simulink model to a rig that actually balances.</p>
-            <p>Right now I'm going deeper into control theory and PID tuning, learning ROS 2, and exploring where computer vision and CNNs fit into robotics.</p>
-          </div>
-          <div class="contact">
-            <span class="email" id="email">parsaapayandeh@gmail.com</span>
-            <button class="btn" id="copy" type="button">Copy email</button>
-          </div>
-        </div>
-        <div>
-          <figure class="photo">
-            <img src="parsa.jpg" alt="Parsa Payandeh outdoors, smiling, with forested hills and the sea behind him" width="640" height="784">
-            <figcaption><span>Parsa Payandeh</span><b>● Istanbul</b></figcaption>
-          </figure>
-          <div class="stats">
-            <div class="stat"><span class="n">5</span><span class="label">Robotic platform families</span></div>
-            <div class="stat"><span class="n">6</span><span class="label">Major intl. clients</span></div>
-            <div class="stat"><span class="n">4</span><span class="label">Languages spoken</span></div>
-            <div class="stat"><span class="n">3rd</span><span class="label">Dan black belt</span></div>
-          </div>
-          <div class="facts">
-            <div><span class="label">Education</span><span>BSc Mechatronics Eng., Yıldız Technical University</span></div>
-            <div><span class="label">English</span><span>C1 · TOEFL 110</span></div>
-            <div><span class="label">Off duty</span><span>Karate instructor · league volleyball</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" id="work" role="tabpanel" aria-labelledby="t-work" hidden>
-      <div class="head"><h2>Experience</h2><span class="label">Signal history</span></div>
-      <article class="job frame">
-        <div class="when">NOW ▸</div>
-        <div>
-          <h3>Application Engineer · Test &amp; Support Engineer</h3>
-          <p class="org">Acrome Robotics · Ümraniye, Istanbul</p>
-          <ul>
-            <li>Test, calibrate and support control education and research platforms for customers worldwide.</li>
-            <li>Work through MATLAB/Simulink models with customers, from signal flow and sensor-to-angle conversion to calibration on the real rig.</li>
-            <li>Supported teams at NASA, Boston Dynamics, Intel, Bosch, Jaguar and Sandia National Laboratories.</li>
-            <li>Build an in-house ERP web application for the company's internal operations.</li>
-          </ul>
-          <div class="platforms">
-            <span class="tag">Inverted pendulum</span><span class="tag">Ball &amp; Beam</span><span class="tag">Ball Balancing Table</span><span class="tag">Stewart platform</span><span class="tag">Delta robot</span>
-          </div>
-        </div>
-      </article>
-      <article class="job frame">
-        <div class="when">2018 — 2025</div>
-        <div>
-          <h3>BSc Mechatronics Engineering</h3>
-          <p class="org">Yıldız Technical University · Istanbul</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="panel" id="projects" role="tabpanel" aria-labelledby="t-projects" hidden>
-      <div class="head"><h2>Projects</h2><span class="label">On the bench</span></div>
-      <div class="grid">
-        <article class="card">
-          <div class="top"><span class="status s-active">Active</span><span class="label">Control</span></div>
-          <h3>Linear inverted pendulum</h3>
-          <p>Deep work on Acrome's cart-pendulum: tracing signal flow, converting analog readings to angle, and building a repeatable calibration routine.</p>
-          <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 C20 4 30 4 45 28 S70 48 85 28 S105 16 120 28 S135 34 150 28 S170 25 190 28 L300 28" fill="none" stroke="var(--cyan)" stroke-width="2"/></svg>
-          <span class="stack">MATLAB · Simulink · state feedback</span>
-        </article>
-        <article class="card">
-          <div class="top"><span class="status s-active">Active</span><span class="label">Software</span></div>
-          <h3>Acrome ERP</h3>
-          <p>An in-house ERP web app that brings the company's internal workflows into one place.</p>
-          <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 L40 46 L40 34 L90 34 L90 24 L150 24 L150 16 L220 16 L220 10 L300 10" fill="none" stroke="var(--cyan)" stroke-width="2"/></svg>
-          <span class="stack">Web app · full stack</span>
-        </article>
-        <article class="card">
-          <div class="top"><span class="status s-progress">In progress</span><span class="label">Embedded</span></div>
-          <h3>Simulink → Raspberry Pi Pico</h3>
-          <p>Generating embedded code from Simulink models and running it on an RP2040 microcontroller.</p>
-          <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L20 40 L20 14 L50 14 L50 40 L80 40 L80 14 L110 14 L110 40 L140 40 L140 14 L170 14 L170 40 L200 40 L200 14 L230 14 L230 40 L300 40" fill="none" stroke="var(--hot)" stroke-width="2"/></svg>
-          <span class="stack">Simulink Coder · RP2040 · C</span>
-        </article>
-        <article class="card">
-          <div class="top"><span class="status s-progress">In progress</span><span class="label">Game</span></div>
-          <h3>2D thrust game</h3>
-          <p>A Unity game built around thrust physics, with particle effects and collision handling.</p>
-          <svg viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q75 50 110 30 T200 12 T300 6" fill="none" stroke="var(--hot)" stroke-width="2"/></svg>
-          <span class="stack">Unity · C#</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="panel" id="skills" role="tabpanel" aria-labelledby="t-skills" hidden>
-      <div class="head"><h2>Skills</h2><span class="label">Toolchain</span></div>
-      <div class="skills">
-        <div class="skill"><h3>Control &amp; modelling</h3><ul><li>MATLAB / Simulink</li><li>PID control <small>deepening</small></li><li>LabVIEW</li><li>Rig calibration</li></ul></div>
-        <div class="skill"><h3>Embedded &amp; robotics</h3><ul><li>Arduino</li><li>Raspberry Pi / Pico</li><li>ROS 2 Jazzy <small>deepening</small></li><li>Robotic platforms</li></ul></div>
-        <div class="skill"><h3>Software</h3><ul><li>Python</li><li>Web development</li><li>Unity / C#</li><li>React Native <small>learning</small></li></ul></div>
-        <div class="skill"><h3>Languages</h3><ul><li>Persian <small>Native</small></li><li>Azerbaijani <small>Native</small></li><li>Turkish <small>C1</small></li><li>English <small>C1 · TOEFL 110</small></li></ul></div>
-      </div>
-    </section>
-
-    <section class="panel" id="blog" role="tabpanel" aria-labelledby="t-blog" hidden>
-      <div class="head"><h2>Blog</h2><span class="label">Lab notes</span></div>
-      <div id="blog-body"></div>
-    </section>
-  </main>
-
-  <footer><span>Made by Parsa Payandeh</span><span>♪ <a href="https://music.apple.com/tr/album/toms-little-swing-cafe/6786070046?i=6786070047" target="_blank" rel="noopener">Tom's Little Swing Café · Lumivex</a> (Apple Music preview)</span><span>Istanbul · 2026</span></footer>
-</div>
-
 <script>
-/* ---------- Blog posts: newest first. Add a post by adding an object here. ---------- */
+/* ---------- Your own blog posts, newest first. Copy the example, remove the two slashes, fill it in. ---------- */
 const POSTS = [
-  // { slug:"first-post", date:"2026-11-01", title:"Post title", summary:"One-line summary.", body:["Paragraph one.","Paragraph two."] },
+  // { slug:"first-post", date:"2027-01-10", title:"Post title", summary:"One line about it.", body:["Paragraph one.","Paragraph two."] },
 ];
-
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- Ticker ---------- */
-(()=>{
-  const items=['NASA','Boston Dynamics','Intel','Bosch','Jaguar','Sandia National Laboratories'];
-  const one='<em>Supported</em>'+items.map(i=>'<span>'+i+'</span>').join('');
-  document.getElementById('track').innerHTML='<span style="gap:48px">'+one+'</span><span style="gap:48px" aria-hidden="true">'+one+'</span>';
-})();
+/* Articles published on acrome.net: [title, link, minutes, last updated, what it covers] */
+const ARTICLES = [
+  ["Types of DC motors: brushed vs brushless explained","types-of-dc-motors",5,"Nov 2026","How each type commutates, what that does to efficiency and lifespan, and when to choose which."],
+  ["Real-time DSP control for education: Acrome and Papaya VL","real-time-dsp-control-for-education-acrome-and-papaya-vl",6,"Nov 2026","Connecting Ball and Beam and pendulum rigs to a DSP board and programming them visually."],
+  ["Twin rotor MIMO control: modeling, dynamics and experiment design","twin-rotor-mimo-control-system-modeling-dynamics-and-experiment-design",10,"Oct 2026","A hands-on guide to a system whose two rotors disturb each other, with PID and LQR control."],
+  ["Propeller thrust measurement: methods, modeling and lab experiments","propeller-thrust-measurement-methods-modeling-and-lab-experiments",11,"Sep 2026","Static thrust tests, how RPM relates to thrust, and fitting the T = kω² model."],
+  ["Building a five-bar parallel robotic arm","building-a-five-bar-parallel-robotic-arm",10,"Oct 2024","Workspace, singularities and inverse kinematics, with Python code. Try the simulated one in the Lab."],
+  ["Introduction to Acrome's autonomous mobile robot","acromes-introduction-to-autonomous-mobile-robot-aamr",13,"Oct 2024","Parts list, sensors, example code, and next steps with SLAM and ROS."],
+  ["Synchronizing linear motors and DC motors","synchronizing-linear-motors-and-dc-motors",8,"Oct 2024","Two kinds of motor working together, like a clutch and an engine."],
+];
+{
+const $=id=>document.getElementById(id), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- Tabs ---------- */
-const tabs=[...document.querySelectorAll('.tab')];
-const ids=tabs.map(t=>t.getAttribute('aria-controls'));
-function show(id, push){
+const tabs=[...document.querySelectorAll('.tab')], ids=tabs.map(t=>t.getAttribute('aria-controls'));
+const show=(id,user)=>{
   if(!ids.includes(id)) id='about';
-  tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
-  ids.forEach(p=>{const el=document.getElementById(p);const on=p===id;el.hidden=!on;if(on&&push&&!reduce){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');}});
-  if(push){try{history.replaceState(null,'','#'+id)}catch(e){}}
-  if(id==='blog') renderBlog();
-}
+  tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&user){const r=t.parentNode;r.scrollLeft=t.offsetLeft-r.offsetLeft-(r.clientWidth-t.offsetWidth)/2}});
+  ids.forEach(p=>{const el=$(p);el.hidden=p!==id;el.classList.toggle('enter',p===id&&!!user)});
+  if(user){const y=$('tabs').previousElementSibling.getBoundingClientRect().bottom+scrollY;if(scrollY>y)scrollTo(0,y)}
+};
+const fromHash=()=>{const h=location.hash.slice(1);if(ids.includes(h)){show(h,true);const y=$('tabs').previousElementSibling.getBoundingClientRect().bottom+scrollY;scrollTo(0,y)}else if(!h)show('about')};
 tabs.forEach((t,i)=>{
-  t.addEventListener('click',()=>show(t.getAttribute('aria-controls'),true));
-  t.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.focus();n.click();}
-  });
+  t.onclick=()=>{const id=ids[i];show(id,true);try{if(location.hash!=='#'+id)history.pushState(null,'','#'+id)}catch(e){}};
+  t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click()}};
 });
+addEventListener('hashchange',fromHash);addEventListener('popstate',fromHash);
+show('about');if(location.hash)requestAnimationFrame(fromHash);
+
+/* ---------- Clock ---------- */
+const tick=()=>{try{$('clock').textContent='Istanbul, '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'})}catch(e){}};tick();setInterval(tick,15000);
+
+/* ---------- Experience timeline: years 2018 to 2027 ---------- */
+{const now=new Date(), n=Math.min(2027,now.getFullYear()+now.getMonth()/12), L=[["Test and support engineer",2024,n,1],["Application engineer",2023.83,n,1],["Sales engineer",2023.5,2023.83,1],["Two internships",2021.58,2021.92,0],["Mechatronics degree",2018.67,2025.5,0]];
+$('lanes').innerHTML=L.map(([t,a,b,h])=>`<div class="lane${h?' a':''}">${t}<div><i style="left:${(a-2018)/9*100}%;width:${(b-a)/9*100}%"></i></div></div>`).join('')+'<div class="lane yrs"><span></span><div>'+[...Array(9)].map((_,i)=>`<span>${2018+i}</span>`).join('')+'</div></div>'}
 
 /* ---------- Blog ---------- */
-function fmt(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return d}}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-let flatRAF=null;
-function renderBlog(slug){
-  const el=document.getElementById('blog-body');
-  if(flatRAF){cancelAnimationFrame(flatRAF);flatRAF=null;}
-  if(!POSTS.length){
-    el.innerHTML='<div class="empty frame"><canvas id="flat"></canvas><div><span class="label hot">● Awaiting signal</span><h3 style="margin-top:12px">Lab notes are on the way</h3><p>Write-ups on control systems, robotics and the things I\'m building. The first post lands here soon.</p></div></div>';
-    drawFlat();
-    return;
-  }
-  const p=slug&&POSTS.find(x=>x.slug===slug);
-  if(p){
-    el.innerHTML='<article class="article"><button class="back" type="button" id="back">← All posts</button><span class="label">'+fmt(p.date)+'</span><h3 style="font-size:clamp(28px,4.5vw,44px);font-weight:900;color:var(--ink)">'+esc(p.title)+'</h3>'+p.body.map(b=>'<p>'+esc(b)+'</p>').join('')+'</article>';
-    document.getElementById('back').onclick=()=>renderBlog();
-    return;
-  }
-  el.innerHTML=POSTS.map(x=>'<article class="post" tabindex="0" data-slug="'+esc(x.slug)+'"><span class="label">'+fmt(x.date)+'</span><div><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary)+'</p></div></article>').join('');
-  el.querySelectorAll('.post').forEach(a=>{const go=()=>renderBlog(a.dataset.slug);a.onclick=go;a.onkeydown=e=>{if(e.key==='Enter')go()};});
-}
-function drawFlat(){
-  const c=document.getElementById('flat'); if(!c) return;
-  const dpr=Math.min(2,devicePixelRatio||1), w=c.clientWidth||400, h=c.clientHeight||160;
-  c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);
-  let t=0;
-  const frame=()=>{
-    x.clearRect(0,0,w,h);
-    x.strokeStyle='#1c2a42';x.lineWidth=1;
-    for(let gx=0;gx<w;gx+=28){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,h);x.stroke();}
-    x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();
-    x.strokeStyle='#4fe3ff';x.lineWidth=2;x.shadowColor='#4fe3ff';x.shadowBlur=10;x.beginPath();
-    for(let i=0;i<=w;i+=2){const ph=(i/w*6+t)%6;const blip=ph>5.2&&ph<5.6?Math.sin((ph-5.2)/.4*Math.PI)*-38:0;const y=h/2+blip+Math.sin(i*.3+t*8)*1.2;i?x.lineTo(i,y):x.moveTo(i,y);}
-    x.stroke();x.shadowBlur=0;
-    t+=.012; if(!reduce) flatRAF=requestAnimationFrame(frame);
-  };
-  frame();
-}
+$('posts').innerHTML=ARTICLES.map(a=>`<a class="post" href="https://acrome.net/post/${a[1]}"><div><h3>${esc(a[0])}</h3><p>${esc(a[4])}</p></div><span>${a[2]} min, updated ${a[3]}</span></a>`).join('');
+const day=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const blog=slug=>{
+  const p=POSTS.find(x=>x.slug===slug), el=$('own');
+  $('posts').hidden=$('bl').hidden=!!p;
+  if(p){el.innerHTML=`<article class="article"><div><button type="button" id="back">All posts</button></div><h3>${esc(p.title)}</h3><p>${day(p.date)}</p>${p.body.map(b=>`<p>${esc(b)}</p>`).join('')}</article>`;$('back').onclick=()=>blog();return}
+  el.innerHTML=POSTS.length?'<div class="posts">'+POSTS.map(x=>`<a class="post" href="#blog" data-s="${esc(x.slug)}"><div><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p></div><span>${day(x.date)}</span></a>`).join('')+'</div>':'';
+  el.querySelectorAll('[data-s]').forEach(a=>a.onclick=e=>{e.preventDefault();blog(a.dataset.s)});
+};blog();
 
-/* ---------- Copy email ---------- */
-document.getElementById('copy').addEventListener('click',e=>{
-  const b=e.currentTarget, node=document.getElementById('email');
-  const done=()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy email',1600)};
-  const fallback=()=>{const r=document.createRange();r.selectNodeContents(node);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';};
-  try{navigator.clipboard.writeText(node.textContent).then(done,fallback)}catch(err){fallback()}
+/* ---------- Contact ---------- */
+$('copy').onclick=e=>{const b=e.currentTarget,n=$('email');const sel=()=>{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now copy'};
+  try{navigator.clipboard.writeText(n.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy email',1600)},sel)}catch(x){sel()}};
+$('pdf').onclick=()=>window.print();
+
+/* ---------- Canvas stage: sharp, resizes, and only runs while on screen ---------- */
+const stage=(cv,step,draw)=>{
+  const c=cv.getContext('2d'), S={c,W:0,H:0};let on=false,raf=0,last=0;
+  const size=()=>{const d=Math.min(2,devicePixelRatio||1);S.W=cv.clientWidth;S.H=cv.clientHeight;if(!S.W)return;cv.width=S.W*d;cv.height=S.H*d;c.setTransform(d,0,0,d,0,0);draw(S)};
+  const loop=t=>{if(!on)return;const dt=clamp((t-last)/1000,.001,.04);last=t;step(dt,S);draw(S);raf=requestAnimationFrame(loop)};
+  const ro=new ResizeObserver(size);ro.observe(cv);
+  const io=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=performance.now();raf=requestAnimationFrame(loop)}else if(!v){on=false;cancelAnimationFrame(raf)}});io.observe(cv);
+  return S;
+};
+const at=(cv,e)=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const line=(c,pts,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()};
+const dot=(c,x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+
+/* ---------- Hero: cart and pendulum. State feedback near the top, energy swing-up everywhere else. ---------- */
+{
+const cv=$('sim'), G=9.81, A=50.48,B=16.12,C=3.67,D=6.12; // closed-loop poles at -2, -2, -3, -3
+const wrap=t=>Math.atan2(Math.sin(t),Math.cos(t));
+let s={x:reduce?0:-.5,v:0,th:reduce?0:.3,w:0}, ref=0, mode='bal', live=true, drag=null, idle=0, trail=[], ring=null, n=0;
+const geo=S=>{const w=S.W>760;return{w,k:w?S.W*.052:S.W*.115,cx:w?S.W*.755:S.W*.5,y:S.H*(w?.6:.55),L:Math.min(S.H*(w?.33:.37),S.W*.36)}};
+const cart=(S,g)=>g.cx+clamp(s.x,-5,5)*g.k, bob=(S,g)=>[cart(S,g)+Math.sin(s.th)*g.L,g.y-Math.cos(s.th)*g.L];
+const sub=h=>{
+  const th=wrap(s.th);let u;
+  if(drag){s.v*=.97;s.x+=s.v*h;return}
+  if(!live)u=-1.2*s.v;
+  else{
+    if(mode!=='bal'&&Math.abs(th)<.38&&Math.abs(s.w+3.1*th)<1.5&&Math.abs(s.v)<4)mode='bal';
+    if(mode==='bal'&&Math.abs(th)>.75)mode='up';
+    if(mode==='bal')u=clamp(A*th+B*s.w+C*(s.x-ref)+D*s.v,-45,45);
+    else{const E=.5*s.w*s.w+G*(Math.cos(th)-1);u=clamp(2*E*Math.sign(s.w*Math.cos(th)||1),-10,10)-5*(s.x-ref)-2*s.v}
+  }
+  const al=G*Math.sin(th)-u*Math.cos(th)-(live?.05:.35)*s.w;
+  s.v+=u*h;s.x+=s.v*h;s.w+=al*h;s.th+=s.w*h;
+};
+const S=stage(cv,(dt,S)=>{
+  for(let i=0;i<16;i++)sub(dt/16);
+  idle+=dt;if(!reduce&&live&&!drag&&idle>10&&mode==='bal'){idle=5;s.w+=(Math.random()<.5?-1:1)*(.8+Math.random()*.7)}
+  if(!live&&Math.abs(wrap(s.th))<.002&&Math.abs(s.w)<.01)s.w=.05;
+  const g=geo(S);trail.push(bob(S,g));if(trail.length>70)trail.shift();
+  if(++n%4===0){$('mode').textContent=drag?'In your hands':!live?'Controller off':mode==='bal'?'Balancing':'Swinging up';$('th').textContent=(wrap(s.th)*57.2958).toFixed(1)+'°';$('xx').textContent=s.x.toFixed(2)+' m'}
+},S=>{
+  const {c,W,H}=S,g=geo(S),x=cart(S,g),[bx,by]=bob(S,g);
+  c.clearRect(0,0,W,H);c.lineCap='round';c.lineJoin='round';
+  // reach of the pendulum
+  c.strokeStyle='#4fe3ff24';c.lineWidth=1.5;c.beginPath();c.arc(x,g.y,g.L,0,7);c.stroke();
+  // rail
+  const rl=g.w?W*.5:0;const lg=c.createLinearGradient(rl,0,rl+140,0);lg.addColorStop(0,g.w?'#33496f00':'#33496f');lg.addColorStop(1,'#33496f');
+  c.fillStyle=lg;c.fillRect(rl,g.y+21,W-rl,7);c.fillStyle=g.w?lg:'#5a76a8';c.globalAlpha=.7;c.fillRect(rl,g.y+21,W-rl,2);c.globalAlpha=1;
+  c.fillStyle='#8a99b3';c.font='500 13px "JetBrains Mono",monospace';c.textAlign='center';
+  for(let m=-4;m<=4;m+=2){const px=g.cx+m*g.k;if(px<24||px>W-24)continue;c.fillRect(px-.5,g.y+30,1,8);c.fillText((m>0?'+':'')+m+' m',px,g.y+54)}
+  const rx=g.cx+ref*g.k;c.fillStyle='#4fe3ff';c.beginPath();c.moveTo(rx,g.y+31);c.lineTo(rx-8,g.y+44);c.lineTo(rx+8,g.y+44);c.fill();
+  // trail
+  for(let i=1;i<trail.length;i++){const a=i/trail.length;line(c,[trail[i-1],trail[i]],`rgba(255,107,44,${a*.6})`,a*g.L*.075)}
+  // cart, lit from the upper left
+  const cw=g.w?108:84,ch=36,cy=g.y-16;
+  dot(c,x-cw*.3,g.y+21,9,'#8a99b3');dot(c,x+cw*.3,g.y+21,9,'#8a99b3');
+  c.fillStyle='#d9e3f4';c.beginPath();c.roundRect(x-cw/2,cy,cw,ch,5);c.fill();
+  c.fillStyle='#93a5c4';c.beginPath();c.roundRect(x-cw/2,cy+ch*.55,cw,ch*.45,[0,0,5,5]);c.fill();
+  c.fillStyle='#fff';c.fillRect(x-cw/2+5,cy,cw-10,2);
+  // rod and ball
+  line(c,[[x,g.y],[bx,by]],'#6f82a5',11);
+  const nx=Math.cos(s.th)*1.8,ny=Math.sin(s.th)*1.8;line(c,[[x-nx,g.y-ny],[bx-nx,by-ny]],'#f2f6fd',6);
+  dot(c,x,g.y,9,'#1b2c4c');dot(c,x,g.y,4,'#ff6b2c');
+  const r=Math.max(20,g.L*.105);const gl=c.createRadialGradient(bx,by,r*.6,bx,by,r*3.2);gl.addColorStop(0,'#ff6b2c70');gl.addColorStop(1,'#ff6b2c00');dot(c,bx,by,r*3.2,gl);
+  const bg=c.createRadialGradient(bx-r*.35,by-r*.4,r*.1,bx,by,r);bg.addColorStop(0,'#ffc09c');bg.addColorStop(.35,'#ff7a3d');bg.addColorStop(1,'#c43f0a');dot(c,bx,by,r,bg);
+  if(ring){ring.a-=.04;if(ring.a<=0)ring=null;else{c.strokeStyle=`rgba(79,227,255,${ring.a})`;c.lineWidth=2;c.beginPath();c.arc(ring.x,ring.y,(1-ring.a)*48,0,7);c.stroke()}}
 });
+const lim=()=>{const g=geo(S);return Math.min(3,(S.W-g.cx-60)/g.k)};
+const swing=p=>{const g=geo(S),t=Math.atan2(p[0]-cart(S,g),g.y-p[1]),now=performance.now(),d=wrap(t-s.th);drag.w=.5*drag.w+.5*d/Math.max(.008,(now-drag.t)/1000);drag.t=now;s.th+=d;s.w=0};
+const near=p=>{const b=bob(S,geo(S));return Math.hypot(p[0]-b[0],p[1]-b[1])<44};
+cv.addEventListener('pointerdown',e=>{const p=at(cv,e),g=geo(S);idle=0;
+  if(near(p)){drag={w:0,t:performance.now(),id:e.pointerId};try{cv.setPointerCapture(e.pointerId)}catch(x){}cv.style.cursor='grabbing';e.preventDefault();return}
+  if(Math.abs(p[1]-g.y-20)<44&&p[0]>(g.w?S.W*.5:0)){ref=clamp((p[0]-g.cx)/g.k,-lim(),lim());ring={x:p[0],y:p[1],a:1}}});
+cv.addEventListener('pointermove',e=>{const p=at(cv,e);if(drag&&e.pointerId===drag.id)swing(p);else if(!drag)cv.style.cursor=near(p)?'grab':'crosshair'});
+const drop=()=>{if(!drag)return;s.w=performance.now()-drag.t>90?0:clamp(drag.w,-9,9);drag=null;idle=0;cv.style.cursor='grab'};
+cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);
+cv.addEventListener('touchstart',e=>{const t=e.touches[0];if(t&&near(at(cv,t)))e.preventDefault()},{passive:false});
+cv.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+$('cut').onclick=e=>{live=!live;idle=0;mode='up';if(!live&&Math.abs(s.w)<.25)s.w+=.35;if(live&&Math.abs(s.w)<.05)s.w=.3;e.currentTarget.textContent=live?'Cut the controller':'Turn it back on'};
+$('kick').onclick=()=>{idle=0;s.w+=(Math.random()<.5?-1:1)*(live?4.5:6)};
+}
 
-show((location.hash||'').slice(1)||'about',false);
-
-/* ---------- Inverted pendulum rig (interactive) ---------- */
-(()=>{
-  const cv=document.getElementById('sim'), ctx=cv.getContext('2d');
-  const g=9.81,L=1;
-  // u = aθ + bω + c(x − x_ref) + dv → closed-loop poles at −2, −2, −3, −3
-  const a=50.48,b=16.12,c=3.67,d=6.12;
-  let s={x:0.6,v:0,th:0.32,w:0}, xref=0;
-  const trail=[], hist=[], phase=[];
-  let W=0,H=0,dpr=1, flash=0, flashX=0, flashY=0;
-  let drag=null, hover=false, lastUser=-1e9, caught=0, dropped=0, watching=false, dropFlash=0;
-  const $=id=>document.getElementById(id);
-
-  function resize(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(reduce)settle();}
-  const geom=()=>{const wide=W>760;const sc=wide?W*0.055:W*0.14;const ty=H*(wide?0.80:0.78);const len=Math.min(H*0.42, wide?260:200);const cx0=wide?W*0.75:W*0.5;return{sc,ty,len,cx0,wide}};
-  const xMin=()=>{const {sc,cx0}=geom();return Math.max(-3.5,(40-cx0)/sc)}, xMax=()=>{const {sc,cx0}=geom();return Math.min(3.5,(W-40-cx0)/sc)};
-  const cartX=()=>{const {sc,cx0}=geom();return cx0+Math.max(-4,Math.min(4,s.x))*sc};
-  const bobXY=()=>{const {ty,len}=geom(),cx=cartX();return[cx+Math.sin(s.th)*len, ty-Math.cos(s.th)*len]};
-
-  function step(dt){
-    if(drag){ s.v*=0.9; s.x+=s.v*dt; return; }
-    const u=Math.max(-45,Math.min(45,a*s.th+b*s.w+c*(s.x-xref)+d*s.v));
-    const al=(g*Math.sin(s.th)-u*Math.cos(s.th))/L;
-    s.v+=u*dt; s.x+=s.v*dt; s.w+=al*dt; s.th+=s.w*dt;
-    if(Math.abs(s.th)>1.25||Math.abs(s.x)>7){
-      if(watching){dropped++;watching=false;}
-      dropFlash=1; s={x:xref,v:0,th:0.18,w:0};
-    }
+/* ---------- Lab 1: five-bar arm. Inverse kinematics sets the joint targets, PD drives the joints. ---------- */
+{
+const cv=$('arm'), d=.4,L1=1,L2=1.5, cyc=1.62;
+const ik=p=>[[-d,1],[d,-1]].map(([b,k])=>{const X=p[0]-b,r=Math.hypot(X,p[1]);return Math.atan2(p[1],X)+k*Math.acos(clamp((L1*L1+r*r-L2*L2)/(2*L1*r),-1,1))});
+const fk=t=>{const a=[-d+Math.cos(t[0])*L1,Math.sin(t[0])*L1],b=[d+Math.cos(t[1])*L1,Math.sin(t[1])*L1],X=b[0]-a[0],Y=b[1]-a[1],q=Math.hypot(X,Y),h=Math.sqrt(Math.max(0,L2*L2-q*q/4));return{a,b,p:[(a[0]+b[0])/2-Y/q*h,(a[1]+b[1])/2+X/q*h]}};
+const ok=p=>[-d,d].every(b=>{const r=Math.hypot(p[0]-b,p[1]);return r>.62&&r<2.36})&&p[1]>.45;
+const keep=p=>{let q=p;for(let i=0;i<24&&!ok(q);i++)q=[q[0]*.93,cyc+(q[1]-cyc)*.93];return q};
+const P=ox=>{const o=[];o.push([ox,1.28],[ox,2.12]);for(let i=0;i<=14;i++){const a=Math.PI/2-i/14*Math.PI;o.push([ox+.22+Math.cos(a)*.25,1.87+Math.sin(a)*.25])}o.push([ox,1.62]);return o};
+const shape={circle:[Array.from({length:61},(_,i)=>[Math.sin(i/60*6.2832)*.55,cyc+Math.cos(i/60*6.2832)*.55])],
+  star:[Array.from({length:6},(_,i)=>{const a=i*2/5*6.2832;return[Math.sin(a)*.62,cyc+Math.cos(a)*.62]})],pp:[P(-.53),P(.07)]};
+let cur='pp',st=0,sg=0,f=0,pen=false,tgt=[...shape.pp[0][0]],th=ik(tgt),w=[0,0],ink=[],hand=false,err=0,n=0,wait=0;
+const pick=k=>{cur=k;st=sg=f=wait=0;pen=false;ink=[];document.querySelectorAll('#shapes [data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k))};
+const geo=S=>{const k=Math.min(S.W/3.3,S.H/2.75);return{k,x:S.W/2,y:S.H-S.H*.13}};
+const go=(to,v)=>{const X=to[0]-tgt[0],Y=to[1]-tgt[1],q=Math.hypot(X,Y);if(q<=v){tgt=[...to];return true}tgt=[tgt[0]+X/q*v,tgt[1]+Y/q*v];return false};
+const S=stage(cv,dt=>{
+  if(cur&&!hand){
+    if(wait>0){wait-=dt;if(wait<=0)pick(cur)}
+    else{const path=shape[cur][st];
+      if(!pen){if(go(path[0],1.7*dt)){f+=dt;if(f>.25){pen=true;sg=1;f=0;ink.push(null)}}}
+      else if(go(path[sg],1.05*dt)&&++sg>=path.length){pen=false;f=0;sg=0;if(++st>=shape[cur].length){st=0;wait=reduce?1e9:2.6}}}
   }
-  function record(){hist.push(s.th);if(hist.length>300)hist.shift();phase.push([s.th,s.w]);if(phase.length>160)phase.shift();}
-  function checkCaught(){ if(watching&&!drag&&Math.abs(s.th)<0.01&&Math.abs(s.w)<0.05){caught++;watching=false;} }
+  const kp=+$('akp').value,kd=+$('akd').value,q=ik(tgt);
+  for(let i=0;i<12;i++)for(let j=0;j<2;j++){w[j]=clamp(w[j]+(kp*(q[j]-th[j])-kd*w[j])*dt/12,-30,30);th[j]+=w[j]*dt/12}
+  const e=fk(th).p;if(pen||hand)ink.push(e);if(ink.length>2600)ink.shift();
+  err+=(Math.hypot(e[0]-tgt[0],e[1]-tgt[1])*100-err)*.06;
+  if(++n%6===0){$('aerr').textContent=err.toFixed(1)+' mm';$('amot').textContent=th.map(t=>Math.round(t*57.2958)+'°').join(', ')}
+},S=>{
+  const {c,W,H}=S,g=geo(S),m=p=>[g.x+p[0]*g.k,g.y-p[1]*g.k],q=fk(th);
+  c.fillStyle='#0a1222';c.fillRect(0,0,W,H);c.lineCap='round';c.lineJoin='round';
+  // reachable area
+  c.save();c.beginPath();c.rect(0,0,W,g.y-.45*g.k);c.clip();[-d,d].forEach(b=>{c.beginPath();const o=m([b,0]);c.arc(o[0],o[1],2.36*g.k,0,7);c.clip()});c.fillStyle='#101d35';c.fillRect(0,0,W,H);c.restore();
+  c.fillStyle='#060b16';c.fillRect(0,g.y+22,W,H);
+  let seg=[];const fl=()=>{if(seg.length>1)line(c,seg,'#ff6b2c',5);seg=[]};ink.forEach(p=>p?seg.push(m(p)):fl());fl();
+  const B=[-d,d].map(b=>m([b,0])),a=m(q.a),b=m(q.b),p=m(q.p),l=g.k*.115;
+  B.forEach(o=>{c.fillStyle='#22375f';c.fillRect(o[0]-l*1.5,o[1],l*3,l*2.1);c.fillStyle='#35528a';c.fillRect(o[0]-l*1.5,o[1],l*3,4)});
+  line(c,[a,p,b],'#8fa2c3',l*.82);line(c,[a,p,b].map(v=>[v[0]-1.5,v[1]-1.5]),'#eaf0fa',l*.5);
+  line(c,[B[0],a],'#1d8da3',l*1.3);line(c,[B[1],b],'#1d8da3',l*1.3);line(c,[[B[0][0]-2,B[0][1]-2],[a[0]-2,a[1]-2]],'#4fe3ff',l*.8);line(c,[[B[1][0]-2,B[1][1]-2],[b[0]-2,b[1]-2]],'#4fe3ff',l*.8);
+  [...B,a,b].forEach((o,i)=>{dot(c,o[0],o[1],l*(i<2?.8:.55),'#0a1222');dot(c,o[0],o[1],l*.25,'#eaf0fa')});
+  const t=m(tgt);c.strokeStyle='#4fe3ff';c.lineWidth=1.5;c.beginPath();c.arc(t[0],t[1],l*1.15,0,7);c.stroke();
+  dot(c,p[0],p[1],l*.62,'#ff6b2c');
+});
+const pt=e=>{const g=geo(S),p=at(cv,e);tgt=keep([(p[0]-g.x)/g.k,(g.y-p[1])/g.k])};
+cv.addEventListener('pointerdown',e=>{if(cur){ink=[]}cur=null;document.querySelectorAll('#shapes [data-s]').forEach(b=>b.setAttribute('aria-pressed',false));hand=true;pen=false;ink.push(null);try{cv.setPointerCapture(e.pointerId)}catch(x){}pt(e);th=ik(tgt);w=[0,0]});
+cv.addEventListener('pointermove',e=>{if(hand)pt(e)});['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,()=>hand=false));
+$('shapes').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.s?pick(b.dataset.s):ink=[]};pick('pp');
+const o=()=>{$('akpo').textContent=$('akp').value;$('akdo').textContent=$('akd').value};['akp','akd'].forEach(k=>$(k).oninput=o);o();
+}
 
-  function draw(){
-    const {sc,ty,len,cx0,wide}=geom();
-    ctx.clearRect(0,0,W,H);
-    ctx.strokeStyle='rgba(28,42,66,.7)';ctx.lineWidth=1;
-    for(let gx=(cx0%40);gx<W;gx+=40){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();}
-    for(let gy=ty%40;gy<H;gy+=40){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
-    const cx=cartX();
-    // θ(t) trace
-    const base=ty+(H-ty)*0.55;
-    ctx.strokeStyle='rgba(79,227,255,.18)';ctx.beginPath();ctx.moveTo(0,base);ctx.lineTo(W,base);ctx.stroke();
-    ctx.strokeStyle='#4fe3ff';ctx.lineWidth=1.5;ctx.shadowColor='#4fe3ff';ctx.shadowBlur=8;ctx.beginPath();
-    hist.forEach((h,i)=>{const px=W-(hist.length-1-i)*(W/300),py=base-Math.max(-1.2,Math.min(1.2,h))*60;i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.stroke();ctx.shadowBlur=0;
-    // rail
-    ctx.strokeStyle='#2a3c5c';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,ty+20);ctx.lineTo(W,ty+20);ctx.stroke();
-    ctx.font='500 11px "JetBrains Mono", monospace';ctx.fillStyle='#7f8da6';
-    for(let m=-4;m<=4;m++){const px=cx0+m*sc;if(px<10||px>W-10)continue;ctx.strokeStyle='#2a3c5c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px,ty+24);ctx.lineTo(px,ty+32);ctx.stroke();ctx.fillText((m>0?'+':'')+m+'m',px-10,ty+46);}
-    // setpoint marker
-    const rx=cx0+xref*sc;
-    ctx.fillStyle='#4fe3ff';ctx.beginPath();ctx.moveTo(rx,ty+22);ctx.lineTo(rx-7,ty+34);ctx.lineTo(rx+7,ty+34);ctx.closePath();ctx.fill();
-    ctx.fillText('x_ref',rx-16,ty+62);
-    // tip trail
-    const [px,py]=bobXY();
-    trail.push([px,py]); if(trail.length>60) trail.shift();
-    for(let i=1;i<trail.length;i++){ctx.strokeStyle='rgba(255,107,44,'+(i/trail.length*.55)+')';ctx.lineWidth=i/trail.length*5;ctx.beginPath();ctx.moveTo(trail[i-1][0],trail[i-1][1]);ctx.lineTo(trail[i][0],trail[i][1]);ctx.stroke();}
-    // upright guide
-    ctx.setLineDash([4,6]);ctx.strokeStyle='rgba(232,238,248,.18)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,ty);ctx.lineTo(cx,ty-len-20);ctx.stroke();ctx.setLineDash([]);
-    ctx.strokeStyle='#4fe3ff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx,ty,48,-Math.PI/2,-Math.PI/2+s.th,s.th<0);ctx.stroke();
-    // drag tether
-    if(drag){ctx.setLineDash([3,5]);ctx.strokeStyle='rgba(255,107,44,.6)';ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(drag.x,drag.y);ctx.stroke();ctx.setLineDash([]);}
-    // rod + bob
-    ctx.strokeStyle='#e8eef8';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx,ty);ctx.lineTo(px,py);ctx.stroke();
-    const r=drag?17:(hover?16:13);
-    ctx.shadowColor='#ff6b2c';ctx.shadowBlur=drag?40:28;ctx.fillStyle='#ff6b2c';ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-    if(hover&&!drag){ctx.strokeStyle='rgba(255,107,44,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(px,py,26,0,Math.PI*2);ctx.stroke();}
-    // cart
-    ctx.fillStyle='#0f1a2d';ctx.strokeStyle='#e8eef8';ctx.lineWidth=2;ctx.beginPath();ctx.rect(cx-46,ty-8,92,28);ctx.fill();ctx.stroke();
-    ctx.fillStyle='#ff6b2c';ctx.beginPath();ctx.arc(cx,ty,5,0,Math.PI*2);ctx.fill();
-    // poke ripple
-    if(flash>0){ctx.strokeStyle='rgba(255,107,44,'+flash+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(flashX,flashY,(1-flash)*80+10,0,Math.PI*2);ctx.stroke();flash-=.04;}
-    if(dropFlash>0){ctx.fillStyle='rgba(255,107,44,'+dropFlash*.12+')';ctx.fillRect(0,0,W,H);ctx.fillStyle='rgba(255,107,44,'+dropFlash+')';ctx.font='700 14px "JetBrains Mono", monospace';ctx.fillText('DROPPED · RESETTING',cx-82,ty-len-40);dropFlash-=.015;}
-    // phase portrait
-    if(wide){
-      const pw=Math.min(150,W*0.28),ph=pw*0.62,ox=W-pw-18,oy=128;
-      ctx.strokeStyle='#1c2a42';ctx.lineWidth=1;ctx.strokeRect(ox,oy,pw,ph);
-      ctx.beginPath();ctx.moveTo(ox+pw/2,oy);ctx.lineTo(ox+pw/2,oy+ph);ctx.moveTo(ox,oy+ph/2);ctx.lineTo(ox+pw,oy+ph/2);ctx.stroke();
-      ctx.fillStyle='#7f8da6';ctx.font='500 11px "JetBrains Mono", monospace';ctx.fillText('phase θ–ω',ox+6,oy+ph+16);
-      ctx.save();ctx.beginPath();ctx.rect(ox,oy,pw,ph);ctx.clip();
-      ctx.strokeStyle='#ff6b2c';ctx.lineWidth=1.5;ctx.beginPath();
-      phase.forEach((p,i)=>{const X=ox+pw/2+p[0]*pw*0.6,Y=oy+ph/2-p[1]*ph*0.12;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();ctx.restore();
-    }
-    const deg=s.th*180/Math.PI;
-    $('th').textContent=(deg>=0?'+':'−')+Math.abs(deg).toFixed(2)+'°';
-    $('om').textContent=(s.w>=0?'+':'−')+Math.abs(s.w).toFixed(2)+' rad/s';
-    $('xx').textContent=(s.x>=0?'+':'−')+Math.abs(s.x).toFixed(2)+' m';
-    $('score').textContent=caught+' caught · '+dropped+' dropped';
-  }
-
-  function settle(){for(let i=0;i<900;i++){step(.004);if(i%3===0)record();}checkCaught();trail.length=0;draw();}
-
-  /* ---- input ---- */
-  function local(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-  function onBob(p){const [bx,by]=bobXY();return Math.hypot(p.x-bx,p.y-by)<34}
-  function onRail(p){const {ty}=geom();return p.y>ty-14&&p.y<ty+70}
-  function setAngleFrom(p){
-    const {ty}=geom(),cx=cartX();
-    let th=Math.atan2(p.x-cx, ty-p.y);
-    th=Math.max(-0.75,Math.min(0.75,th));
-    const now=performance.now(), dtt=Math.max(.008,(now-drag.t)/1000);
-    drag.w=(th-s.th)/dtt*0.6+drag.w*0.4; drag.t=now;
-    s.th=th; s.w=0;
-  }
-  cv.addEventListener('pointerdown',e=>{
-    const p=local(e); lastUser=performance.now(); watching=true;
-    if(onBob(p)){
-      drag={x:p.x,y:p.y,t:performance.now(),w:0,id:e.pointerId};
-      try{cv.setPointerCapture(e.pointerId)}catch(_){}
-      setAngleFrom(p); cv.style.cursor='grabbing'; e.preventDefault(); return;
-    }
-    if(onRail(p)){
-      const {sc,cx0}=geom();
-      xref=Math.max(xMin(),Math.min(xMax(),(p.x-cx0)/sc));
-      flash=1;flashX=p.x;flashY=geom().ty+20;
-    } else {
-      const [bx]=bobXY(), dist=Math.abs(p.x-bx);
-      const k=Math.max(0.6,Math.min(2.2,0.6+dist/220));
-      s.w+=(p.x<bx?1:-1)*k; flash=1;flashX=p.x;flashY=p.y;
-    }
-    if(reduce) settle();
-  });
-  cv.addEventListener('pointermove',e=>{
-    const p=local(e);
-    if(drag&&e.pointerId===drag.id){drag.x=p.x;drag.y=p.y;setAngleFrom(p);if(reduce)draw();return;}
-    hover=onBob(p);
-    cv.style.cursor=hover?'grab':(onRail(p)?'pointer':'crosshair');
-  });
-  function release(){
-    if(!drag) return;
-    s.w=Math.max(-4,Math.min(4,drag.w)); drag=null; cv.style.cursor='grab';
-    lastUser=performance.now();
-    if(reduce) settle();
-  }
-  cv.addEventListener('pointerup',release);
-  cv.addEventListener('pointercancel',release);
-  cv.addEventListener('pointerleave',()=>{hover=false});
-  // On phones: only block scrolling when the touch starts on the ball.
-  cv.addEventListener('touchstart',e=>{const t=e.touches[0];if(t&&onBob(local(t)))e.preventDefault();},{passive:false});
-  cv.addEventListener('touchmove',e=>{if(drag)e.preventDefault();},{passive:false});
-
-  /* ---- loop ---- */
-  let last=performance.now(),idle=0;
-  function loop(now){
-    const dt=Math.min(.05,(now-last)/1000);last=now;
-    for(let i=0;i<12;i++)step(dt/12);
-    checkCaught();
-    if(now-lastUser>9000&&!drag){idle+=dt; if(idle>4.5){idle=0;s.w+=(Math.random()<.5?-1:1)*(.7+Math.random()*.5);}} else idle=0;
-    record();draw();requestAnimationFrame(loop);
-  }
-  new ResizeObserver(resize).observe(cv); resize();
-  if(reduce) settle(); else requestAnimationFrame(loop);
-})();
-
+/* ---------- Lab 2: ball and beam. x'' = 5/7 g sin(phi), beam angle limited to 15 degrees. ---------- */
+{
+const cv=$('bb');let x=reduce?.25:-.3,v=0,ph=0,I=0,ref=.25,from=x,t=0,os=0,ts=0,fall=0,roll=0,hist=[],user=reduce,n=0,acc=0;
+const aim=r=>{ref=r;from=x;t=0;os=0;ts=0;I=0};
+const S=stage(cv,dt=>{
+  if(fall){fall+=dt;if(fall>1.5){fall=0;x=0;v=0;ph=0;aim(ref||.25);hist=[]}}
+  else{const kp=+$('kp').value,ki=+$('ki').value,kd=+$('kd').value;
+    for(let i=0;i<8;i++){const h=dt/8,e=ref-x;I=clamp(I+e*h,-.5,.5);const u=clamp(kp*e+ki*I-kd*v,-.26,.26);ph+=(u-ph)*h/.09;v+=(5/7*9.81*Math.sin(ph)-.05*v)*h;x+=v*h}
+    roll+=v*dt/.045;t+=dt;const J=ref-from;if(Math.abs(J)>.02){os=Math.max(os,(x-ref)*Math.sign(J)/Math.abs(J));if(Math.abs(x-ref)>Math.max(.012,Math.abs(J)*.05))ts=t}
+    if(Math.abs(x)>.52)fall=.001;
+    if(!user&&t>5.5)aim(-ref)}
+  acc+=dt;if(acc>.033){acc=0;hist.push([fall?null:x,ref]);if(hist.length>240)hist.shift()}
+  if(++n%6===0){$('bos').textContent=fall?'Fell off':Math.round(os*100)+'%';$('bts').textContent=fall?'Never':ts.toFixed(1)+' s'}
+},S=>{
+  const {c,W,H}=S,k=Math.min(W*.86,620),cx=W/2,cy=H*.33;c.fillStyle='#0a1222';c.fillRect(0,0,W,H);c.lineCap='round';c.lineJoin='round';
+  c.fillStyle='#22375f';c.beginPath();c.moveTo(cx,cy+4);c.lineTo(cx-40,H*.56);c.lineTo(cx+40,H*.56);c.fill();c.fillStyle='#35528a';c.beginPath();c.moveTo(cx,cy+4);c.lineTo(cx-40,H*.56);c.lineTo(cx-14,H*.56);c.fill();
+  c.save();c.translate(cx,cy);c.rotate(ph);
+  c.fillStyle='#93a5c4';c.fillRect(-k*.52,0,k*1.04,13);c.fillStyle='#eaf0fa';c.fillRect(-k*.52,0,k*1.04,5);
+  c.fillStyle='#4fe3ff';c.beginPath();c.moveTo(ref*k,17);c.lineTo(ref*k-9,32);c.lineTo(ref*k+9,32);c.fill();
+  const r=Math.max(15,k*.036);let bx=x*k,by=-r;if(fall){by+=900*fall*fall;bx+=Math.sign(x)*fall*120}
+  const g=c.createRadialGradient(bx-r*.35,by-r*.4,1,bx,by,r);g.addColorStop(0,'#ffc09c');g.addColorStop(.35,'#ff7a3d');g.addColorStop(1,'#c43f0a');dot(c,bx,by,r,g);
+  c.strokeStyle='#7d2703';c.lineWidth=2;c.beginPath();c.moveTo(bx,by);c.lineTo(bx+Math.cos(roll)*r*.8,by+Math.sin(roll)*r*.8);c.stroke();c.restore();
+  dot(c,cx,cy+7,8,'#0a1222');dot(c,cx,cy+7,3,'#ff6b2c');
+  // chart
+  const y0=H*.64,h=H*.3,X=i=>16+(W-32)*(i+240-hist.length)/239,Y=q=>y0+h/2-clamp(q,-.55,.55)*h/1.1;
+  c.fillStyle='#101d35';c.fillRect(16,y0,W-32,h);line(c,hist.map((q,i)=>[X(i),Y(q[1])]),'#4fe3ff',2);
+  let seg=[];const fl=()=>{if(seg.length>1)line(c,seg,'#ff6b2c',3);seg=[]};hist.forEach((q,i)=>q[0]===null?fl():seg.push([X(i),Y(q[0])]));fl();
+  c.font='600 14px Manrope,sans-serif';c.textAlign='left';c.fillStyle='#ff8a57';c.fillText('Ball',26,y0+22);c.fillStyle='#4fe3ff';c.fillText('Target',66,y0+22);
+});
+cv.addEventListener('pointerdown',e=>{const k=Math.min(S.W*.86,620),p=at(cv,e);if(p[1]<S.H*.6){user=true;aim(clamp((p[0]-S.W/2)/k,-.42,.42))}});
+const o=()=>{['kp','ki','kd'].forEach(k=>$(k+'o').textContent=(+$(k).value).toFixed(2));const s=['kp','ki','kd'].map(k=>+$(k).value).join();document.querySelectorAll('#tunes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t.split(',').map(Number).join()===s))};
+['kp','ki','kd'].forEach(k=>$(k).oninput=o);o();
+$('tunes').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.t.split(',').forEach((q,i)=>$(['kp','ki','kd'][i]).value=q);o();if(!fall)aim(ref>0?-.25:.25)};
+}
+}
 /* ---------- Music: autoplay on load; browsers only allow sound after a first tap, so it starts muted and unmutes on the first tap/key ---------- */
 (()=>{
   const song=document.getElementById('song'), btn=document.getElementById('music'), lbl=document.getElementById('musicLbl');
   if(!song||!btn) return;
   let wanted=true, fade=0, silent=false;
-  function ui(on){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);lbl.textContent=on?(silent?'♪ Tap for sound':'♪ Tom\'s Little Swing Café'):'♪ Play music';}
+  function ui(on){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);lbl.textContent=on?(silent?'Tap for sound':'Tom\'s Little Swing Café'):'Play music';}
   function ramp(to,ms,done){clearInterval(fade);const v0=song.volume,t=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t)/ms);try{song.volume=v0+(to-v0)*k}catch(e){} if(k>=1){clearInterval(fade);done&&done();}},40);}
   function loud(){silent=false;song.muted=false;ui(true);ramp(0.6,1200);}
   function play(){
