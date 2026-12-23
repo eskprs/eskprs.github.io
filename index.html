@@ -101,7 +101,8 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
 .names p{flex:1 0 100%;font-weight:600;font-size:15px}
 .names li{font:700 clamp(15px,1.65vw,21px)/1.4 var(--display);letter-spacing:-.02em}
 .names ul{display:contents}
-@media(max-width:1000px){.names .in{justify-content:flex-start}}
+.names .uni{justify-content:flex-start;gap:6px 48px;margin-top:18px}
+@media(max-width:1000px){.names .in{justify-content:flex-start;gap:6px 30px}}
 #tabs{position:sticky;top:0;z-index:15;background:#0b0613f2;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);scroll-margin-top:0}
 #tabs .in{display:flex;align-items:center;gap:20px}.tl{flex:1;display:flex;overflow-x:auto;scrollbar-width:none}.tl::-webkit-scrollbar{display:none}
 .home{color:var(--ink);flex:none;display:grid;place-items:center;width:44px;height:44px}.home .mk{height:32px}
@@ -118,6 +119,9 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
 <section class="names pad" aria-label="Organizations supported"><div class="in">
   <p>Teams I've trained and supported at Acrome</p>
   <ul><li>NASA JPL</li><li>Boston Dynamics</li><li>Intel</li><li>Bosch</li><li>Jaguar</li><li>Fotokite</li><li>Sandia National Labs</li></ul>
+  </div><div class="in uni">
+  <p>Universities I've supported</p>
+  <ul><li>University of Arizona</li><li>California State University, Fullerton</li></ul>
 </div></section>
 
 <nav id="tabs" class="pad" aria-label="Sections"><div class="in"><a class="home" href="#top" aria-label="Back to top"><svg class="mk" viewBox="11 9 43 46" aria-hidden="true"><g fill="none" stroke-width="7.5"><path d="M15.75 54V13.75H34A14.75 14.75 0 0 1 34 43.25" stroke="url(#heat)"/><path d="M27.25 54V25.25H34A3.25 3.25 0 0 1 34 31.75H27" stroke="currentColor"/></g></svg></a><div class="tl" role="tablist">
