@@ -13,9 +13,9 @@
 <meta property="og:description" content="Knock the pendulum over. It gets back up. Experience, projects, articles and playable control demos.">
 <meta property="og:image" content="https://parsapayandeh.net/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=4" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <meta name="theme-color" content="#060a12">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Parsa Payandeh","url":"https://parsapayandeh.net/","image":"https://parsapayandeh.net/parsa.jpg","jobTitle":"Application, Test and Support Engineer","worksFor":{"@type":"Organization","name":"Acrome Robotics","url":"https://acrome.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Yıldız Technical University"},"address":{"@type":"PostalAddress","addressLocality":"Istanbul","addressCountry":"TR"},"knowsLanguage":["fa","az","tr","en"],"sameAs":["https://github.com/eskprs","https://www.linkedin.com/in/parsa-eskandari-payandeh-77a71a20b","https://acrome.net/author/parsa-payandeh"]}</script>
 <link rel="preload" href="unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -57,6 +57,7 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
 .hero{position:relative;overflow:hidden;height:clamp(620px,100svh,1000px);background:radial-gradient(90% 70% at 76% 62%,#152643 0,#0a1222 48%,var(--bg) 100%)}
 #sim{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .top{position:relative;display:flex;justify-content:space-between;gap:16px;padding-top:max(20px,env(safe-area-inset-top,0px));font-size:15px;color:var(--soft);pointer-events:none}
+.top{align-items:center}.brand{display:flex;align-items:center;gap:14px;color:var(--ink)}.mk{height:44px;width:auto;flex:none}
 .top b{color:var(--ink)}.top span{font-variant-numeric:tabular-nums}
 .who{position:relative;pointer-events:none;padding-top:clamp(36px,8vh,84px)}
 .who h1{font-size:clamp(44px,7.3vw,112px);font-weight:900;line-height:.95;letter-spacing:-.045em;text-transform:uppercase}
@@ -80,7 +81,7 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
 </style>
 <header class="hero" id="top">
   <canvas id="sim" role="img" aria-label="Playable inverted pendulum on a cart. Drag the ball, or use the buttons below."></canvas>
-  <div class="top pad"><b>Mechatronics engineer</b><span id="clock">Istanbul</span></div>
+  <div class="top pad"><span class="brand"><svg class="mk" viewBox="11 9 43 46" aria-hidden="true"><g fill="none" stroke-width="7.5"><path d="M15.75 54V13.75H34A14.75 14.75 0 0 1 34 43.25" stroke="currentColor"/><path d="M27.25 54V25.25H34A3.25 3.25 0 0 1 34 31.75H27" stroke="#ff6b2c"/></g></svg><b>Mechatronics engineer</b></span><span id="clock">Istanbul</span></div>
   <div class="who pad"><div class="in">
     <h1>Parsa<br><span>Payandeh</span></h1>
     <p><b>Application, test and support engineer</b> at Acrome Robotics. I work with machines that want to fall over.</p>
@@ -101,12 +102,13 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
 .names ul{display:contents}
 @media(max-width:1000px){.names .in{justify-content:flex-start}}
 #tabs{position:sticky;top:0;z-index:15;background:#060a12f2;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);scroll-margin-top:0}
-#tabs .in{display:flex;overflow-x:auto;scrollbar-width:none}#tabs .in::-webkit-scrollbar{display:none}
+#tabs .in{display:flex;align-items:center;gap:20px}.tl{flex:1;display:flex;overflow-x:auto;scrollbar-width:none}.tl::-webkit-scrollbar{display:none}
+.home{color:var(--ink);flex:none;display:grid;place-items:center;width:44px;height:44px}.home .mk{height:32px}
 .tab{flex:1 0 auto;justify-content:center;border:0;border-radius:0;background:none;color:var(--dim);padding:0 18px;min-height:60px;font-size:16px;border-bottom:3px solid transparent}
 .tab:hover{background:var(--panel);color:var(--ink)}
 .tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--hot)}
 .tab:focus-visible{outline-offset:-4px}
-@media(max-width:760px){.tab{padding:0 13px;min-height:54px}#tabs{padding-right:0}#tabs .in{-webkit-mask:linear-gradient(90deg,#000 86%,#0003);mask:linear-gradient(90deg,#000 86%,#0003);padding-right:44px}}
+@media(max-width:760px){.tab{padding:0 13px;min-height:54px}#tabs{padding-right:0}#tabs .in{gap:4px}.home{margin-left:-8px}.home .mk{height:28px}.tl{-webkit-mask:linear-gradient(90deg,#000 86%,#0003);mask:linear-gradient(90deg,#000 86%,#0003);padding-right:44px}}
 .panel{padding-block:clamp(48px,7vw,96px)}
 .panel:focus{outline:0}
 .lede{margin-top:20px;max-width:58ch;color:var(--soft);font-size:clamp(17px,1.5vw,20px)}
@@ -117,14 +119,14 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
   <ul><li>NASA</li><li>Boston Dynamics</li><li>Intel</li><li>Bosch</li><li>Jaguar</li><li>Fotokite</li><li>Sandia National Labs</li></ul>
 </div></section>
 
-<nav id="tabs" class="pad" aria-label="Sections"><div class="in" role="tablist">
+<nav id="tabs" class="pad" aria-label="Sections"><div class="in"><a class="home" href="#top" aria-label="Back to top"><svg class="mk" viewBox="11 9 43 46" aria-hidden="true"><g fill="none" stroke-width="7.5"><path d="M15.75 54V13.75H34A14.75 14.75 0 0 1 34 43.25" stroke="currentColor"/><path d="M27.25 54V25.25H34A3.25 3.25 0 0 1 34 31.75H27" stroke="#ff6b2c"/></g></svg></a><div class="tl" role="tablist">
   <button class="tab" role="tab" id="t-about" aria-controls="about">About</button>
   <button class="tab" role="tab" id="t-work" aria-controls="work">Experience</button>
   <button class="tab" role="tab" id="t-projects" aria-controls="projects">Projects</button>
   <button class="tab" role="tab" id="t-lab" aria-controls="lab">Lab</button>
   <button class="tab" role="tab" id="t-skills" aria-controls="skills">Skills</button>
   <button class="tab" role="tab" id="t-blog" aria-controls="blog">Blog</button>
-</div></nav>
+</div></div></nav>
 
 <div class="printonly"><h1>Parsa Payandeh</h1><p>Mechatronics engineer, Istanbul. parsaapayandeh@gmail.com, parsapayandeh.net, linkedin.com/in/parsa-eskandari-payandeh-77a71a20b</p></div>
 <main>
