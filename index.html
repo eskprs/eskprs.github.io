@@ -194,7 +194,8 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
       <li>Researched industry and competitor trends, and kept workplace supplies stocked.</li></ul></div></article>
     <article class="job"><time>August to October 2021</time><div><h3>Intern</h3><p class="org">Navarc Design and Engineering, Istanbul</p><ul>
       <li>Designed the user interface for an electric boat and built its working features.</li></ul></div></article>
-    <article class="job"><time>2018 to 2025</time><div><h3>BSc Mechatronics Engineering</h3><p class="org">Yıldız Technical University, Istanbul</p></div></article>
+    <article class="job"><time>2018 to 2025</time><div><h3>BSc Mechatronics Engineering</h3><p class="org">Yıldız Technical University, Istanbul</p><ul>
+      <li>Final project: a prototype that scans a patient's arm with ultrasonic sensors and a camera on a motorised carriage.</li></ul></div></article>
   </div>
 </div></section>
 
@@ -215,6 +216,7 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
 .cite button[aria-pressed=true]{background:#2453c4;border-color:#2453c4;color:#fff}
 .cite small{grid-column:1/-1;font-size:15px}
 @media(max-width:520px){.cite{grid-template-columns:minmax(0,1fr)}}
+.md{margin-top:24px;background:var(--panel);color:inherit}.md p{color:var(--soft)}.md img{width:100%;height:auto;border-radius:4px}
 .build{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .build article{background:var(--panel);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
 .build svg{width:100%;background:#231440}
@@ -244,6 +246,11 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
       <div class="pg src" aria-live="polite"><b id="sct"></b><p id="scp"></p></div>
       <small>Try it: tap [1] or [2]. Sample text, not quotes.</small>
     </div>
+  </article>
+  <article class="uf md">
+    <div><h3>Arm measurement device</h3>
+      <p>My university final project, built in a team of two. A motorised carriage moves ultrasonic sensors and a camera along a patient's arm, and a Raspberry Pi reads them. OpenCV picks out wounds by colour. I'm working on a better version now.</p></div>
+    <img src="arm-device.jpg" width="628" height="443" loading="lazy" alt="The prototype: a white L-shaped carriage on a yellow-hubbed wheel, with a Raspberry Pi mounted on top, running along a wooden guide wall">
   </article>
   <div class="build">
     <article>
