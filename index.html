@@ -216,7 +216,7 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
 .cite button[aria-pressed=true]{background:#2453c4;border-color:#2453c4;color:#fff}
 .cite small{grid-column:1/-1;font-size:15px}
 @media(max-width:520px){.cite{grid-template-columns:minmax(0,1fr)}}
-.md{margin-top:24px;background:var(--panel);color:inherit}.md p{color:var(--soft)}.dev{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#231440}.dev img,.dev canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.md{margin-top:40px;background:var(--panel);color:inherit}.md p{color:var(--soft)}.dev{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#231440}.dev img,.dev canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dev canvas{display:none;touch-action:pan-y;cursor:grab}.dev canvas:active{cursor:grabbing}.dev.on canvas{display:block}.dev.on img{visibility:hidden}
 .dev button,.dev small{position:absolute;bottom:12px;display:none}.dev.on button,.dev.on small{display:inline-flex}.dev button{right:12px;padding:0 14px}.dev small{left:12px;min-height:44px;align-items:center;padding:0 14px;border-radius:4px;background:#170d28d9;color:var(--ink);font-size:15px;pointer-events:none}
 @media(max-width:520px){.dev{aspect-ratio:1}}
@@ -233,26 +233,6 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
 </style>
 <section class="panel pad" id="projects" role="tabpanel" aria-labelledby="t-projects"><div class="in">
   <h2>Projects</h2>
-  <article class="uf">
-    <div><h3>UploadFix</h3>
-      <p>"File too large." "JPG only." "Must be 600 × 600." This Chrome extension reads what an upload form wants and fixes your photo the moment you choose it. Everything runs on your own computer.</p>
-      <a class="btn" href="https://parsapayandeh.net/uploadfix/">Visit UploadFix</a></div>
-    <div class="shrink" role="img" aria-label="An 8.8 MB photo becomes a 188 KB JPG">
-      <div class="ph"><svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#8fd0f5"/><circle cx="150" cy="38" r="17" fill="#ffd45e"/><path d="M0 112 58 52l40 40 26-22 76 62v18H0Z" fill="#2c7a5b"/><path d="M58 52 98 92l-24 8-10-14-12 12-18-20Z" fill="#dff3ea"/><path d="M0 124q60-22 112 2t88-8v32H0Z" fill="#14533c"/></svg>8.8 MB HEIC</div>
-      <svg width="40" viewBox="0 0 40 24" fill="none" stroke="#02251a" stroke-width="4"><path d="M2 12h33M25 2l10 10-10 10"/></svg>
-      <div class="ph"><svg viewBox="0 0 150 150"><rect width="150" height="150" fill="#8fd0f5"/><circle cx="118" cy="36" r="17" fill="#ffd45e"/><path d="M0 100 34 52l40 40 26-22 50 50v30H0Z" fill="#2c7a5b"/><path d="M34 52 74 92l-24 8-10-14-12 12-12-22Z" fill="#dff3ea"/><path d="M0 124q50-22 90 2t60-8v32H0Z" fill="#14533c"/></svg>188 KB JPG</div>
-    </div>
-  </article>
-  <article class="uf sc">
-    <div><h3>Sidecite</h3>
-      <p>A paper reader for students and researchers. Click a citation and see the passage in the cited paper that backs it, right beside what you're reading. It works with open papers from arXiv and other libraries, or your own PDFs.</p>
-      <a class="btn" href="https://sidecite.app/">Open Sidecite</a></div>
-    <div class="cite">
-      <div class="pg"><p>We estimate the pendulum's state with a Kalman filter <button type="button" data-c="0" aria-pressed="true">[1]</button>. A larger R makes it trust the model more than the sensors <button type="button" data-c="1" aria-pressed="false">[2]</button>.</p></div>
-      <div class="pg src" aria-live="polite"><b id="sct"></b><p id="scp"></p></div>
-      <small>Try it: tap [1] or [2]. Sample text, not quotes.</small>
-    </div>
-  </article>
   <article class="uf md">
     <div><h3>Arm measurement device</h3>
       <p>My university final project, built in a team of two. A motorised carriage moves ultrasonic sensors and a camera along a patient's arm, and a Raspberry Pi reads them. OpenCV picks out wounds by colour. I'm working on a better version now.</p></div>
@@ -274,8 +254,30 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
   <ul class="more">
     <li><h3>Robot modelling and control in ROS 2</h3><p>Building models of robots and controlling them through ROS 2. It's what I'm working on now.</p><span>ROS 2 Jazzy, in progress</span></li>
     <li><h3>Linear inverted pendulum</h3><p>Tracing signal flow on Acrome's cart-pendulum, converting analog readings to angle, and building a repeatable calibration routine.</p><span>MATLAB, Simulink</span></li>
-    <li><h3>Acrome ERP</h3><p>A web app that brings the company's internal workflows into one place.</p><span>Web, in progress</span></li>
     <li><h3>Simulink to Raspberry Pi Pico</h3><p>Generating embedded code from Simulink models and running it on a microcontroller.</p><span>Simulink, C, in progress</span></li>
+  </ul>
+  <article class="uf">
+    <div><h3>UploadFix</h3>
+      <p>"File too large." "JPG only." "Must be 600 × 600." This Chrome extension reads what an upload form wants and fixes your photo the moment you choose it. Everything runs on your own computer.</p>
+      <a class="btn" href="https://parsapayandeh.net/uploadfix/">Visit UploadFix</a></div>
+    <div class="shrink" role="img" aria-label="An 8.8 MB photo becomes a 188 KB JPG">
+      <div class="ph"><svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#8fd0f5"/><circle cx="150" cy="38" r="17" fill="#ffd45e"/><path d="M0 112 58 52l40 40 26-22 76 62v18H0Z" fill="#2c7a5b"/><path d="M58 52 98 92l-24 8-10-14-12 12-18-20Z" fill="#dff3ea"/><path d="M0 124q60-22 112 2t88-8v32H0Z" fill="#14533c"/></svg>8.8 MB HEIC</div>
+      <svg width="40" viewBox="0 0 40 24" fill="none" stroke="#02251a" stroke-width="4"><path d="M2 12h33M25 2l10 10-10 10"/></svg>
+      <div class="ph"><svg viewBox="0 0 150 150"><rect width="150" height="150" fill="#8fd0f5"/><circle cx="118" cy="36" r="17" fill="#ffd45e"/><path d="M0 100 34 52l40 40 26-22 50 50v30H0Z" fill="#2c7a5b"/><path d="M34 52 74 92l-24 8-10-14-12 12-12-22Z" fill="#dff3ea"/><path d="M0 124q50-22 90 2t60-8v32H0Z" fill="#14533c"/></svg>188 KB JPG</div>
+    </div>
+  </article>
+  <article class="uf sc">
+    <div><h3>Sidecite</h3>
+      <p>A paper reader for students and researchers. Click a citation and see the passage in the cited paper that backs it, right beside what you're reading. It works with open papers from arXiv and other libraries, or your own PDFs.</p>
+      <a class="btn" href="https://sidecite.app/">Open Sidecite</a></div>
+    <div class="cite">
+      <div class="pg"><p>We estimate the pendulum's state with a Kalman filter <button type="button" data-c="0" aria-pressed="true">[1]</button>. A larger R makes it trust the model more than the sensors <button type="button" data-c="1" aria-pressed="false">[2]</button>.</p></div>
+      <div class="pg src" aria-live="polite"><b id="sct"></b><p id="scp"></p></div>
+      <small>Try it: tap [1] or [2]. Sample text, not quotes.</small>
+    </div>
+  </article>
+  <ul class="more">
+    <li><h3>Acrome ERP</h3><p>A web app that brings the company's internal workflows into one place.</p><span>Web, in progress</span></li>
     <li><h3>2D thrust game</h3><p>A small Unity game built around thrust physics, particles and collisions.</p><span>Unity, C#, in progress</span></li>
   </ul>
 </div></section>
