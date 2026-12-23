@@ -216,7 +216,13 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
 .cite button[aria-pressed=true]{background:#2453c4;border-color:#2453c4;color:#fff}
 .cite small{grid-column:1/-1;font-size:15px}
 @media(max-width:520px){.cite{grid-template-columns:minmax(0,1fr)}}
-.md{margin-top:24px;background:var(--panel);color:inherit}.md p{color:var(--soft)}.md img{width:100%;height:auto;border-radius:4px}
+.md{margin-top:24px;background:var(--panel);color:inherit}.md p{color:var(--soft)}.dev{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#231440}.dev img,.dev canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dev canvas{display:none;touch-action:pan-y;cursor:grab}.dev canvas:active{cursor:grabbing}.dev.on canvas{display:block}.dev.on img{visibility:hidden}
+.dev button,.dev small{position:absolute;bottom:12px;display:none}.dev.on button,.dev.on small{display:inline-flex}.dev button{right:12px;padding:0 14px}.dev small{left:12px;min-height:44px;align-items:center;padding:0 14px;border-radius:4px;background:#170d28d9;color:var(--ink);font-size:15px;pointer-events:none}
+@media(max-width:520px){.dev{aspect-ratio:1}}
+.md h3{font-size:clamp(28px,3.3vw,42px)}
+@media(min-width:901px){.md{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+@media print{.dev canvas,.dev button,.dev small{display:none!important}.dev img{visibility:visible!important}}
 .build{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .build article{background:var(--panel);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
 .build svg{width:100%;background:#231440}
@@ -250,7 +256,9 @@ button:hover,.btn:hover{background:var(--raise);border-color:var(--cyan)}
   <article class="uf md">
     <div><h3>Arm measurement device</h3>
       <p>My university final project, built in a team of two. A motorised carriage moves ultrasonic sensors and a camera along a patient's arm, and a Raspberry Pi reads them. OpenCV picks out wounds by colour. I'm working on a better version now.</p></div>
-    <img src="arm-device.jpg" width="628" height="443" loading="lazy" alt="The prototype: a white L-shaped carriage on a yellow-hubbed wheel, with a Raspberry Pi mounted on top, running along a wooden guide wall">
+    <div class="dev"><img src="arm-device.jpg?v=2" width="1200" height="900" loading="lazy" alt="3D model of the prototype: an L-shaped carriage with a Raspberry Pi on top rolls on one wheel along a wooden guide wall, over a forearm">
+      <canvas id="dev3d" tabindex="0" role="img" aria-label="3D model of the arm measurement device. Drag or use the arrow keys to turn it."></canvas>
+      <button type="button" id="devrun">Pause</button><small>Drag to turn it</small></div>
   </article>
   <div class="build">
     <article>
@@ -630,6 +638,154 @@ const o=()=>{['kp','ki','kd'].forEach(k=>$(k+'o').textContent=(+$(k).value).toFi
 $('tunes').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.t.split(',').forEach((q,i)=>$(['kp','ki','kd'][i]).value=q);o();if(!fall)aim(ref>0?-.25:.25)};
 }
 }
+
+/* ---------- Arm measurement device: hand-built WebGL model, units are cm ---------- */
+(()=>{
+const cv=document.getElementById('dev3d');if(!cv)return;
+const gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'low-power'});if(!gl)return;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,{sin,cos,PI,min,max,hypot,abs}=Math;
+const hex=h=>[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,2.2));
+let V,I;const mesh=f=>{V=[];I=[];f();return{v:new Float32Array(V),i:new Uint32Array(I)}};
+const vert=(p,n,c,m)=>V.push(...p,...n,...c,m);
+const nrm=a=>{const l=hypot(...a)||1;return a.map(x=>x/l)},sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const quads=(o,nu,nv)=>{for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=o+i*(nv+1)+j,b=a+nv+1;I.push(a,b,a+1,a+1,b,b+1)}};
+// box from corner to corner with rounded edges; t optionally moves the points
+function box(a,b,col,r=.15,m=0,t=p=>p){
+  const c=hex(col),h=a.map((x,i)=>abs(b[i]-x)/2),o=a.map((x,i)=>(x+b[i])/2);r=min(r,...h);
+  const g=k=>[-h[k],-h[k]+r*.4,-h[k]+r,h[k]-r,h[k]-r*.4,h[k]];
+  for(let ax=0;ax<3;ax++)for(const s of[-1,1]){const u=(ax+1)%3,v=(ax+2)%3,U=g(u),W=g(v),base=V.length/10;
+    for(const x of U)for(const y of W){const p=[0,0,0];p[ax]=s*h[ax];p[u]=x;p[v]=y;const q=p.map((z,i)=>max(-h[i]+r,min(h[i]-r,z)));let n=nrm(sub(p,q));
+      const w=q.map((z,i)=>z+n[i]*r+o[i]),z=t(w),e=t(w.map((k,i)=>k+n[i]*.01));vert(z,nrm(sub(e,z)),c,m)}
+    quads(base,5,5)}}
+// any smooth surface f(u,v), normals by differences
+function surf(nu,nv,f,col,m=0){const c=hex(col),o=V.length/10,e=1e-3;
+  for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,v=j/nv,u1=min(1,u+e),u0=max(0,u-e);vert(f(u,v),nrm(cross(sub(f(u1,v),f(u0,v)),sub(f(u,v+e),f(u,v-e)))),c,m)}quads(o,nu,nv)}
+// solid of revolution; prof is a list of [along,radius]; ax picks the axis
+function lathe(o,ax,prof,col,m=0,n=40){for(let k=0;k<prof.length-1;k++){const[a,r]=prof[k],[b,s]=prof[k+1];surf(1,n,(u,v)=>{const p=[...o],q=v*2*PI,R=r+(s-r)*u;p[ax]+=a+(b-a)*u;p[(ax+1)%3]+=cos(q)*R;p[(ax+2)%3]+=sin(q)*R;return p},col,m)}}
+const cyl=(o,ax,l,r,col,m,b=.08)=>lathe(o,ax,[[0,.001],[0,r-b],[b,r],[l-b,r],[l,r-b],[l,.001]],col,m);
+const spline=(P,u)=>{const n=P.length-1,x=min(n-1e-6,u*n),i=x|0,t=x-i,a=P[max(0,i-1)],b=P[i],c=P[i+1],d=P[min(n,i+2)];return b.map((_,k)=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t*t*t))};
+// tube along a path
+function tube(P,r,col,m=0,nu=40,nv=14,flat=1){surf(nu,nv,(u,v)=>{const p=spline(P,u),d=nrm(sub(spline(P,min(1,u+.01)),spline(P,max(0,u-.01)))),s=nrm(cross(d,abs(d[1])>.95&&flat===1?[1,0,0]:flat===1?[0,1,0]:[0,0,1])),t=cross(s,d),q=v*2*PI,R=typeof r==='function'?r(u):r;return p.map((x,i)=>x+(s[i]*cos(q)+t[i]*sin(q)*flat)*R)},col,m)}
+
+const L=31,WHITE='#f1eee9';
+const bench=mesh(()=>{
+  box([-L,0,-9],[L,1.1,33],'#dcd9dd',.25);
+  box([-L,1.1,0],[L,17,2.2],'#d9bf98',.12,1);
+  box([-L,17,.35],[L,17.5,1.85],'#b9bec8',.08,3);box([-L,17.5,.35],[L,18,.7],'#cdd2db',.06,3);box([-L,17.5,1.5],[L,18,1.85],'#cdd2db',.06,3);
+  box([-L+1,1.1,4],[L-3,2.7,14.6],'#dcd8d2',.25);
+  surf(24,48,(u,v)=>[cos(v*2*PI)*u*130,-.02,12+sin(v*2*PI)*u*130],'#1b1030',4);
+});
+const arm=mesh(()=>{
+  const S=[[-30,4.3,4.2],[-25,4.75,4.6],[-18,4.65,4.3],[-10,4.05,3.6],[-3,3.2,2.7],[2,2.85,2.2],[5,2.95,2.05],[8.5,3.75,1.9],[12.5,4.25,1.7],[15.5,4.1,1.35],[17,3.6,.9]],c='#a99bc9';
+  surf(90,44,(u,v)=>{const[x,a,b]=spline(S,u),q=v*2*PI;return[x,2.7+b+sin(q)*b,9.2+cos(q)*a]},c,2);
+  surf(8,44,(u,v)=>{const q=v*2*PI,k=cos(u*PI/2);return[17+sin(u*PI/2)*.9,3.6+sin(q)*.9*k,9.2+cos(q)*3.6*k]},c,2);
+  cyl([-30.7,6.9,9.2],0,.8,4.25,'#3a2360',0,.2);
+  const cap=(P,r)=>tube(P,u=>r*Math.sqrt(max(1e-4,1-Math.pow(max(0,(u-.86)/.14),2)))*(1-.12*u),c,2,30,16);
+  [[5.75,6.6,.85],[8,8.3,.92],[10.3,8.9,.95],[12.6,8.1,.92]].forEach(([z,l,r],i)=>cap([[14.6,3.95,z*.8+1.84],[16.6,4.05,z],[16.6+l*.55,3.95,z+(z-9.2)*.08],[16.6+l,3.6,z+(z-9.2)*.1]],r));
+  cap([[5.5,4.6,11.2],[8.5,4.5,13.1],[11.5,4.1,14.6],[14,3.75,15]],1.05);
+});
+const car=mesh(()=>{
+  box([-6.5,18.1,-1.4],[6.5,19.4,19.4],WHITE,.12);
+  box([-6.5,2.2,18.1],[6.5,18.1,19.4],WHITE,.12);
+  box([-6.5,2.2,19.4],[6.5,3.4,26],WHITE,.12);
+  [-5.2,5.2].forEach(x=>{cyl([x,17.2,19.38],2,.12,.42,'#8b8f99',3,.04)});
+  // Raspberry Pi
+  box([-5.2,19.75,8.6],[3.3,19.95,14.2],'#1f7a4c',.05);[[-4.8,9],[-4.8,13.8],[1,9],[1,13.8]].forEach(([x,z])=>cyl([x,19.4,z],1,.4,.22,'#c9ccd3',3,.03));
+  box([-2.6,19.95,10.4],[-1.1,20.15,11.9],'#17161b',.04);box([-.3,19.95,10.5],[.7,20.1,11.5],'#17161b',.04);
+  box([1.7,19.95,8.9],[3.6,21.5,10.3],'#c4c8d0',.08,3);box([1.7,19.95,10.6],[3.6,21.5,12],'#c4c8d0',.08,3);box([1.7,19.95,12.4],[3.6,21.3,13.9],'#c4c8d0',.08,3);
+  box([-4.7,19.95,8.75],[.4,20.2,9.2],'#17161b',.03);for(let i=0;i<20;i++)for(const z of[8.86,9.09])box([-4.62+i*.255,20.2,z-.04],[-4.54+i*.255,20.75,z+.04],'#e2b94a',.01,3);
+  box([-4.2,19.95,13.7],[-3.3,20.25,14.35],'#c4c8d0',.04,3);box([-2.4,19.95,13.4],[-.9,20.4,14.4],'#2a2930',.05);
+  // motor driver
+  box([-3.6,19.75,2.4],[.8,19.92,6.4],'#b3202f',.05);box([-2.6,19.92,3.2],[-.4,21.9,3.9],'#25232b',.05);for(let i=0;i<5;i++)box([-2.5+i*.48,19.92,3.9],[-2.35+i*.48,21.9,5.2],'#25232b',.02);box([-3.4,19.92,5.4],[-2.4,20.9,6.2],'#2f6fd0',.05);cyl([.2,19.92,5.4],1,1.3,.42,'#20283c',0,.08);
+  // camera under the plate and its ribbon cable
+  box([2,17.85,7.9],[4.5,18.02,10.3],'#1f7a4c',.03);box([2.8,17.3,8.7],[3.7,17.9,9.6],'#17161b',.06);cyl([3.25,16.9,9.15],1,.45,.32,'#0c0b10',3,.05);
+  tube([[-1.4,20.3,11.2],[-.2,22.6,11.2],[2.6,24,11.2],[6.2,22.4,11.2],[7.2,18.8,10.4],[5.6,17.7,9.6],[4.3,17.8,9.3]],.07,'#e9e7f2',0,60,12,11);
+  // ultrasonic sensors: one looks down, one looks across
+  const son=t=>{box([-2.25,0,-1],[2.25,.16,1],'#2456a8',.04,0,t);for(const x of[-1.3,1.3]){const o=V.length;cyl([x,.16,0],1,1.2,.8,'#c9ccd3',3,.06);cyl([x,1.3,0],1,.08,.62,'#34343c',0,.02);for(let k=o;k<V.length;k+=10){const p=t(V.slice(k,k+3)),q=t([0,0,0]),n=sub(t(V.slice(k+3,k+6)),q);for(let j=0;j<3;j++){V[k+j]=p[j];V[k+3+j]=n[j]}}}};
+  son(([x,y,z])=>[x-2.6,18.08-y,9.2+z]);son(([x,y,z])=>[x,7+z,18.08-y]);
+  // gear motor
+  box([-3.4,3.5,20.5],[1.6,5.7,22.6],'#f5b70f',.3);cyl([1.5,4.6,21.55],0,2.2,1.02,'#d8d9de',3,.12);cyl([3.6,4.6,21.55],0,1,.92,'#1b1a20',0,.1);cyl([-2,4.6,22.5],2,3.9,.27,'#efeee9',0,.05);box([-3.6,3.38,20.9],[1.9,3.55,22.2],'#2a2930',.05);
+  tube([[4.5,4.8,21.6],[7.6,6,22.4],[8.4,12,22],[7.8,18.5,20.6],[4,20.9,17],[.6,20.6,6.6]],.13,'#17161b',0,70,10);
+  tube([[4.5,4.4,21.6],[8.6,4.6,23.2],[9.2,11.5,22.6],[8.2,19,21],[3.6,21.4,16.5],[0,20.6,6.6]],.13,'#7a4be0',0,70,10);
+});
+const WR=3.5,wheel=mesh(()=>{ // about its own axis (z)
+  lathe([0,0,0],2,[[.1,2.45],[0,2.9],[.25,3.35],[.6,WR-.06],[2,WR-.06],[2.35,3.35],[2.6,2.9],[2.5,2.45]],'#1a191d',0,56);
+  for(let k=0;k<26;k++)for(const s of[0,1]){const a=(k+s/2)/26*2*PI;box([-.26,WR-.2,.35+s*1.05],[.26,WR,1.2+s*1.05],'#222126',.05,0,([x,y,z])=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a),z])}
+  lathe([0,0,0],2,[[.15,2.05],[.15,2.5],[2.45,2.5],[2.45,2.05],[.15,2.05]],'#f5b70f',0,48);
+  cyl([0,0,.4],2,1.9,.75,'#f5b70f',0,.12);cyl([0,0,2.28],2,.1,.25,'#efeee9');
+  for(let k=0;k<5;k++){const a=k/5*2*PI;box([-.34,.6,.8],[.34,2.2,1.9],'#eaa90a',.12,0,([x,y,z])=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a),z])}
+});
+
+const VS=`#version 300 es
+layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 c;layout(location=3)in float m;
+uniform mat4 M,P,S;out vec3 w,N,C;out vec4 s;flat out float mt;out vec3 l;
+void main(){vec4 q=M*vec4(p,1.);w=q.xyz;l=p;N=mat3(M)*n;C=c;mt=m;s=S*vec4(w+normalize(N)*.12,1.);gl_Position=P*q;}`;
+const FS=`#version 300 es
+precision highp float;precision highp sampler2DShadow;
+in vec3 w,N,C,l;in vec4 s;flat in float mt;uniform vec3 eye,sun;uniform float scan;uniform sampler2DShadow sh;out vec4 o;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){
+ vec3 n=normalize(N),v=normalize(eye-w);if(dot(n,v)<0.)n=-n;
+ vec3 q=s.xyz/s.w*.5+.5;float lit=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)lit+=texture(sh,vec3(q.xy+vec2(i,j)*.0011,q.z-(mt>3.5?.006:.0012)));lit/=25.;
+ if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)lit=1.;
+ vec3 a=C;float sp=.18,gl=34.;vec3 em=vec3(0);
+ if(mt>.5&&mt<1.5){float g=ns(vec2(l.x*.16,l.y*2.2+ns(l.xy*.22)*3.));a*=.8+.34*g;a*=.95+.1*ns(vec2(l.x*.7,l.y*13.));sp=.08;}
+ if(mt>2.5&&mt<3.5){sp=.8;gl=60.;}
+ if(mt>1.5&&mt<2.5){float d=l.x-scan,done=1.-smoothstep(-.3,.3,d),r=abs(fract(l.x/1.6)-.5)*1.6,e=fwidth(l.x)*.9+.05;
+  vec3 heat=mix(vec3(1.,.05,.12),vec3(1.,.42,.02),clamp((l.x+30.)/50.,0.,1.));
+  a=mix(a,a*.6+heat*.05,done*.7);em+=heat*(1.-smoothstep(e*.6,e*1.5,abs(r-.0)))*done*.85;em+=vec3(1.,.55,.12)*exp(-d*d*2.2)*1.2;sp=.1;gl=16.;}
+ float df=max(dot(n,sun),0.)*lit,rim=pow(1.-max(dot(n,v),0.),3.);
+ vec3 amb=mix(vec3(.07,.045,.12),vec3(.25,.23,.34),n.y*.5+.5);
+ vec3 fill=vec3(1.,.30,.28)*max(dot(n,normalize(vec3(-.8,.15,.35))),0.)*.22;
+ if(mt>1.5&&mt<2.5)sp*=.8;
+ vec3 c=a*(amb+fill+vec3(1.,.93,.84)*df*1.22)+em;
+ vec3 hv=normalize(sun+v);c+=sp*pow(max(dot(n,hv),0.),gl)*lit*vec3(1.,.95,.9)+rim*vec3(.35,.2,.6)*.22;
+ if(mt>2.5&&mt<3.5)c+=a*.35*smoothstep(.1,.9,reflect(-v,n).y);
+ vec3 bg=vec3(.0165,.0068,.0409);
+ if(mt>3.5){float r=length(w.xz-vec2(0,12));c=mix(vec3(.055,.026,.12)*(.35+.9*lit),bg,smoothstep(28.,95.,r));}
+ c=c*(1.+c*.12)/(1.+c*.42);o=vec4(pow(c,vec3(1./2.2)),1.);
+}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
+const link=(a,b)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,a));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,b));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);return p};
+const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];return o};
+const look=(e,t)=>{const z=nrm(sub(e,t)),x=nrm(cross([0,1,0],z)),y=cross(z,x),d=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-d(x,e),-d(y,e),-d(z,e),1]};
+const persp=(f,a,n,r)=>{const t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(r+n)/(n-r),-1,0,0,2*r*n/(n-r),0]},ortho=(s,n,f)=>[1/s,0,0,0,0,1/s,0,0,0,0,-2/(f-n),0,0,0,-(f+n)/(f-n),1];
+const move=(x,y,z,a=0)=>[cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1,0,x,y,z,1];
+const up=m=>{const a=gl.createVertexArray();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,m.v,gl.STATIC_DRAW);[[3,0],[3,12],[3,24],[1,36]].forEach(([n,o],i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,40,o)});gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.i,gl.STATIC_DRAW);return{a,n:m.i.length}};
+let prog,flat,G,U,fb,SZ=2048;const sun=nrm([.42,.86,.5]),SM=mul(ortho(48,1,200),look(sun.map((x,i)=>x*100+[0,4,12][i]),[0,4,12]));
+function init(){
+  prog=link(VS,FS);flat=link(VS,'#version 300 es\nprecision lowp float;out vec4 o;void main(){o=vec4(1);}');G=[bench,arm,car,wheel].map(up);
+  U=p=>n=>gl.getUniformLocation(p,n);
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SZ,SZ,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+  for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,t,0);gl.enable(gl.DEPTH_TEST);
+}
+try{init()}catch(e){console.warn('3D model unavailable',e);return}
+const box3=cv.parentElement,btn=document.getElementById('devrun');box3.classList.add('on');
+let yaw=.62,pit=.40,clock=5.2,run=!still,seen=false,raf=0,last=0,drag=null,touched=false;
+function draw(){
+  const d=min(devicePixelRatio||1,2),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(!W||!H)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const x=-3-15.5*cos(clock*.5),asp=W/H,y=yaw+(touched?0:.16*sin(clock*.27)),D=101*max(1,1.42/asp),T=[0,5.6,12],eye=[T[0]+D*sin(y)*cos(pit),T[1]+D*sin(pit),T[2]+D*cos(y)*cos(pit)];
+  const Ms=[move(0,0,0),move(0,0,0),move(x,0,0),move(x-2,1.1+WR,25.6,-x/WR)],VP=mul(persp(.5,asp,20,400),look(eye,T));
+  const pass=(p,PV)=>{gl.useProgram(p);const u=U(p);gl.uniformMatrix4fv(u('P'),false,PV);G.forEach((g,i)=>{gl.uniformMatrix4fv(u('M'),false,Ms[i]);gl.bindVertexArray(g.a);gl.drawElements(gl.TRIANGLES,g.n,gl.UNSIGNED_INT,0)})};
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,SZ,SZ);gl.clear(gl.DEPTH_BUFFER_BIT);pass(flat,SM);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.clearColor(.1545,.1,.234,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(prog);const u=U(prog);gl.uniformMatrix4fv(u('S'),false,SM);gl.uniform3fv(u('eye'),eye);gl.uniform3fv(u('sun'),sun);gl.uniform1f(u('scan'),x);pass(prog,VP);
+}
+const loop=t=>{raf=0;if(run)clock+=min(.05,(t-last)/1000);last=t;draw();if(seen&&run)raf=requestAnimationFrame(loop)};
+const kick=()=>{if(seen&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;kick()}).observe(cv);
+new ResizeObserver(kick).observe(cv);
+const hold=()=>{if(!touched){yaw+=.16*sin(clock*.27);touched=true}};
+cv.addEventListener('pointerdown',e=>{hold();drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.008;pit=max(.06,min(1.35,pit+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];kick()});
+['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,()=>drag=null));
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(!k)return;e.preventDefault();e.stopPropagation();hold();yaw+=k[0];pit=max(.06,min(1.35,pit+k[1]));kick()});
+const lab=()=>btn.textContent=run?'Pause':'Run';lab();btn.onclick=()=>{run=!run;lab();kick()};
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();seen=false});cv.addEventListener('webglcontextrestored',()=>{init();seen=true;kick()});
+window.__dev3d=(y,p,c)=>{if(y!=null){touched=true;yaw=y;pit=p}clock=c;run=false;draw()};
+})();
 /* ---------- Music: autoplay on load; browsers only allow sound after a first tap, so it starts muted and unmutes on the first tap/key ---------- */
 (()=>{
   const song=document.getElementById('song'), btn=document.getElementById('music'), lbl=document.getElementById('musicLbl');
